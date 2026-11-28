@@ -51,11 +51,11 @@
 
     <main class="main-content">
       <header class="topbar">
-        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
+        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Mở menu">☰</button>
         <div class="breadcrumb">Không gian học tập <span>/</span> <strong id="breadcrumb-current">Tổng quan</strong></div>
         <div class="topbar-actions">
           <div class="date-chip"><span>◷</span> <span id="today-label">Góc học tập của bạn</span></div>
-          <button class="icon-button" id="theme-toggle" aria-label="Toggle theme">☼</button>
+          <button class="icon-button" id="theme-toggle" aria-label="Đổi giao diện sáng tối">☼</button>
           <div class="avatar top-avatar">N</div>
         </div>
       </header>
@@ -113,13 +113,13 @@
 
       <section class="view" id="view-dictionary">
         <div class="page-intro"><div class="eyebrow muted">MỞ RỘNG VỐN TỪ</div><h1>Khám phá <span>từ điển.</span></h1><p>Tra cứu từ vựng IELTS, hiểu nghĩa và học cách dùng từ trong ngữ cảnh.</p></div>
-        <div class="dictionary-toolbar"><label class="search-box"><span>⌕</span><input id="dictionary-search" type="search" placeholder="Tìm từ tiếng Anh, nghĩa tiếng Việt hoặc chủ đề..." autocomplete="off"><kbd>⌘ K</kbd></label><select id="band-filter" aria-label="Filter by band"><option value="all">Tất cả trình độ</option><option value="4">Band 4–5</option><option value="6">Band 6–6.5</option><option value="7">Band 7–7.5</option><option value="8">Band 8–9</option></select><select id="topic-filter" aria-label="Filter by topic"><option value="all">Tất cả chủ đề</option><option value="Education">Giáo dục</option><option value="Environment">Môi trường</option><option value="Technology">Công nghệ</option><option value="Health">Sức khỏe</option><option value="Society">Xã hội</option><option value="Work">Công việc</option></select></div>
+        <div class="dictionary-toolbar"><label class="search-box"><span>⌕</span><input id="dictionary-search" type="search" placeholder="Tìm từ tiếng Anh, nghĩa tiếng Việt hoặc chủ đề..." autocomplete="off"><kbd>⌘ K</kbd></label><select id="band-filter" aria-label="Lọc theo band điểm"><option value="all">Tất cả trình độ</option><option value="4">Band 4–5</option><option value="6">Band 6–6.5</option><option value="7">Band 7–7.5</option><option value="8">Band 8–9</option></select><select id="topic-filter" aria-label="Lọc theo chủ đề"><option value="all">Tất cả chủ đề</option><option value="Education">Giáo dục</option><option value="Environment">Môi trường</option><option value="Technology">Công nghệ</option><option value="Health">Sức khỏe</option><option value="Society">Xã hội</option><option value="Work">Công việc</option></select></div>
         <div class="dictionary-layout"><div class="word-list-panel"><div class="list-toolbar"><strong>Kho từ vựng</strong><span id="result-count">0 words</span></div><div id="word-list" class="word-list"></div></div><aside class="word-detail-panel" id="word-detail"><div class="empty-detail"><div class="empty-icon">✧</div><h3>Chọn một từ để khám phá</h3><p>Nghĩa, phát âm, ví dụ và liên kết tham khảo sẽ hiển thị tại đây.</p></div></aside></div>
       </section>
 
       <section class="view" id="view-practice">
         <div class="page-intro"><div class="eyebrow muted">HỌC TỪ VỰNG HIỆU QUẢ</div><h1>Luyện tập có <span>mục tiêu.</span></h1><p>Chọn band điểm và chủ đề. Chủ động học rồi kiểm tra khả năng ghi nhớ.</p></div>
-        <div class="practice-controls"><label>BAND ĐIỂM MỤC TIÊU<select id="practice-band"><option value="all">All bands</option><option value="4">Band 4–5</option><option value="6">Band 6–6.5</option><option value="7">Band 7–7.5</option><option value="8">Band 8–9</option></select></label><label>CHỦ ĐỀ<select id="practice-topic"><option value="all">Nhiều chủ đề</option><option value="Education">Giáo dục</option><option value="Environment">Môi trường</option><option value="Technology">Công nghệ</option><option value="Health">Sức khỏe</option><option value="Society">Xã hội</option><option value="Work">Công việc</option></select></label><button class="btn btn-primary" id="start-practice">Tạo buổi luyện tập ↗</button></div>
+        <div class="practice-controls"><label>BAND ĐIỂM MỤC TIÊU<select id="practice-band"><option value="all">Tất cả band điểm</option><option value="4">Band 4–5</option><option value="6">Band 6–6.5</option><option value="7">Band 7–7.5</option><option value="8">Band 8–9</option></select></label><label>CHỦ ĐỀ<select id="practice-topic"><option value="all">Nhiều chủ đề</option><option value="Education">Giáo dục</option><option value="Environment">Môi trường</option><option value="Technology">Công nghệ</option><option value="Health">Sức khỏe</option><option value="Society">Xã hội</option><option value="Work">Công việc</option></select></label><button class="btn btn-primary" id="start-practice">Tạo buổi luyện tập ↗</button></div>
         <div id="practice-stage" class="practice-stage"><div class="practice-welcome"><div class="practice-graphic">✦</div><h2>Sẵn sàng mở rộng vốn từ?</h2><p>Buổi luyện tập phù hợp đang chờ bạn.</p><button class="btn btn-primary" id="start-practice-alt">Bắt đầu nào <span>→</span></button></div></div>
       </section>
 
