@@ -344,3 +344,13 @@ select{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0
 .character-card[data-buddy]:focus-visible{outline:3px solid #7667e8;outline-offset:4px}
 .character-card[data-buddy] .buddy-copy:after{content:"MỞ KHU VỰC NÀY ↗";display:inline-flex;margin-top:9px;padding:6px 10px;border-radius:20px;background:rgba(255,255,255,.72);font-size:9px;font-weight:800;letter-spacing:.5px;color:#6657c9}
 .dark-mode .character-card[data-buddy] .buddy-copy:after{background:#34304e;color:#d5ceff}
+
+.writing-studio{max-width:900px;margin:20px auto;padding:26px}
+.writing-studio>label{display:block;margin:18px 0 7px;font-size:10px;font-weight:800;letter-spacing:1px;color:#898ca6}
+.writing-studio select,.writing-studio textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface-2);color:var(--ink)}
+.writing-outline{margin:18px 0;padding:17px 20px;border-radius:14px;background:linear-gradient(120deg,#f1edff,#e7f8f1)}
+.writing-outline ol{margin-bottom:0;padding-left:20px;color:#666987}
+.writing-actions{display:flex;align-items:center;justify-content:space-between;margin-top:10px;color:#9295ac;font-size:11px}
+.writing-vocab-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.writing-vocab-list button{cursor:pointer}
+.dark-mode .writing-outline{background:linear-gradient(120deg,#302b4c,#203d38)}
