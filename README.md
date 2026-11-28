@@ -39,3 +39,13 @@ Cambridge and Oxford dictionary pages are linked as external references. This pr
 - `data.js` — vocabulary dataset
 - `app.js` — navigation, search, practice, games and local progress
 - `owl-mascot.svg` — original Voca mascot illustration
+
+
+## Vocabulary expansion and Speaking Studio
+
+- The vocabulary collection now contains 186 independently written learning entries across 18 IELTS themes, with band levels, Vietnamese meanings, English definitions, examples, collocations, memory hints, and topic filters.
+- Cambridge and Oxford are linked as external dictionary references. Their full proprietary dictionary databases are not copied into this project.
+- Speaking Studio includes original topic prompts for Parts 1–3, structured answer outlines, topic vocabulary suggestions, microphone transcription where supported by the browser, and basic text-based practice feedback.
+- The Speaking page can call a secure server endpoint when `window.VOCA_AI_ENDPOINT` is configured. The endpoint receives JSON with `task`, `topic`, `part`, `question`, `answer`, `history`, and `targetBand`, and may return `{ "reply": "...", "feedback": "..." }`.
+- Do not put an AI provider API key in `app.js`, `index.html`, or any public GitHub file. Configure a server-side proxy and keep its key in a server secret. Without that endpoint, the page uses a clearly labelled practice-mode heuristic; it is not a real AI examiner and cannot reliably score pronunciation.
+- Browser speech recognition support varies by browser and device. Microphone access requires user permission.
