@@ -478,7 +478,10 @@
   }
 
   function runSpelling() {
-    const deck = shuffle(words).slice(0, 6);
+    const topic = $("#practice-topic").value;
+    const band = $("#practice-band").value;
+    const pool = words.filter(w => (topic === "all" || w.topic === topic) && bandMatches(w.band, band));
+    const deck = shuffle(pool.length ? pool : words).slice(0, 6);
     let index = 0;
     const stage = $("#game-stage");
     const draw = () => {
