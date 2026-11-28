@@ -586,6 +586,24 @@
 
   function initEvents() {
     document.addEventListener("click", event => {
+      const buddy = event.target.closest("[data-buddy]");
+      if (buddy) {
+        const area = buddy.dataset.buddy;
+        if (area === "reading") {
+          $("#topic-filter").value = "all";
+          $("#dictionary-search").value = "";
+          navigate("dictionary");
+        } else if (area === "listening") {
+          navigate("games");
+          openGame("listening");
+        } else if (area === "speaking") {
+          navigate("speaking");
+        } else if (area === "writing") {
+          navigate("practice");
+          showToast("Mochi đưa bạn đến khu vực luyện tập từ vựng và xây dựng câu.");
+        }
+        return;
+      }
       const nav = event.target.closest("[data-view]");
       if (nav) { event.preventDefault(); navigate(nav.dataset.view); return; }
       const go = event.target.closest("[data-go]");
