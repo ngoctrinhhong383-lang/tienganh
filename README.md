@@ -3,13 +3,23 @@
 A responsive IELTS vocabulary learning website built with vanilla HTML, CSS and JavaScript.
 
 ## Features
-- Vocabulary collection with English definitions, Vietnamese meanings, IPA, collocations and example sentences.
+- **78 vocabulary entries** with IPA, English definitions, Vietnamese meanings, collocations, example sentences and memory hints.
+- **18 topic collections:** Education, Environment, Technology, Health, Society, Work, Culture, Tourism, Transport, Science, Food & Agriculture, Media, Government & Policy, Housing & Urban Life, Globalisation, Law, Family and Architecture.
 - Band filters and topic-based discovery.
 - Cambridge Dictionary and Oxford Learner's Dictionaries reference links.
 - Seven interactive practice games: flashcards, word matching, meaning quiz, sentence builder, listening lab, spelling sprint and timed sprint.
-- Browser-based English pronunciation with Speech Synthesis.
-- Visual learning cards, daily word, saved words and local progress tracking.
-- Responsive layout and dark mode.
+- Practice decks can be filtered by target band and topic.
+- Original IELTS-style Speaking and Writing prompts for extra practice.
+- Official IELTS sample-test links from IELTS.org, British Council and Cambridge English.
+- Original Voca owl mascot, colourful topic cards and responsive light/dark themes.
+- Browser-based English pronunciation with Speech Synthesis, saved words and local progress tracking.
+
+## Practice sources and editorial approach
+The website's original vocabulary explanations, example sentences and practice prompts are learning content created for this project. They are not copied from live IELTS papers or proprietary dictionaries. The practice sections are informed by the public task formats and preparation guidance published by:
+- [IELTS.org — Academic sample test questions](https://www.ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test)
+- [IELTS.org — General Training sample test questions](https://www.ielts.org/take-a-test/preparation-resources/sample-test-questions/general-training-test)
+- [British Council — Free IELTS practice and mock tests](https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests)
+- [Cambridge English — IELTS preparation](https://www.cambridgeenglish.org/exams-and-tests/ielts/preparation/)
 
 ## Run locally
 Open `index.html` in a modern browser. No build step or package installation is required.
@@ -21,10 +31,11 @@ Open `index.html` in a modern browser. No build step or package installation is 
 4. Wait for the Pages deployment to finish; the site URL will appear in the Pages section.
 
 ## Dictionary and media notes
-Cambridge and Oxford dictionary pages are linked as external references. This project does not reproduce their proprietary dictionary databases. The starter vocabulary entries are original learning summaries and should be expanded and reviewed before formal educational use. Pronunciation uses the browser's available English voice; voice quality depends on the device and browser. Images are loaded from Unsplash image URLs and require an internet connection.
+Cambridge and Oxford dictionary pages are linked as external references. This project does not reproduce their proprietary dictionary databases. Pronunciation uses the browser's available English voice; voice quality depends on the device and browser. Vocabulary images use Unsplash image URLs and require an internet connection.
 
 ## Project structure
 - `index.html` — application structure
 - `styles.css` — responsive visual system
-- `data.js` — starter vocabulary dataset
+- `data.js` — vocabulary dataset
 - `app.js` — navigation, search, practice, games and local progress
+- `owl-mascot.svg` — original Voca mascot illustration
