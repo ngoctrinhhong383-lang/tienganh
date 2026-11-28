@@ -357,9 +357,9 @@
           first.classList.add("matched"); second.classList.add("matched");
           const found = words.find(word => word.id === Number(first.dataset.pair));
           if (found) markLearned(found);
-          $("#match-feedback").textContent = "Perfect match!";
+          $("#match-feedback").textContent = "Ghép chính xác!";
         } else {
-          $("#match-feedback").textContent = "Not a match — try another pair.";
+          $("#match-feedback").textContent = "Chưa đúng cặp, thử lại nhé.";
           setTimeout(() => { first.classList.remove("chosen"); second.classList.remove("chosen"); }, 550);
         }
         matchSelection = [];
@@ -391,7 +391,7 @@
       }
       const word = questions[index];
       const options = shuffle([word, ...shuffle(words.filter(item => item.id !== word.id)).slice(0, 3)]);
-      stage.innerHTML = gameHeader(timed ? "60-second sprint" : "Thử thách tìm nghĩa", `Question ${index + 1} · ${timed ? remaining + " seconds left" : "5 questions"}`) + `
+      stage.innerHTML = gameHeader(timed ? "60-second sprint" : "Thử thách tìm nghĩa", `Câu ${index + 1} · ${timed ? "còn " + remaining + " giây" : "5 câu hỏi"}`) + `
         <div class="game-prompt"><span class="eyebrow muted">WHAT DOES THIS WORD MEAN?</span><h2>${escapeHTML(word.word)}</h2><div class="answer-grid">${options.map(option => `<button class="answer-option" data-quiz-answer="${option.id}">${escapeHTML(option.meaning)}</button>`).join("")}</div><div class="feedback" id="quiz-feedback">Score: ${score}</div></div>`;
       $$(".answer-option", stage).forEach(button => button.addEventListener("click", () => {
         const correct = Number(button.dataset.quizAnswer) === word.id;
@@ -406,7 +406,7 @@
     if (timed) timerId = setInterval(() => {
       remaining--;
       const subtitle = $(".game-stage-head .phonetic", stage);
-      if (subtitle) subtitle.textContent = `Question ${index + 1} · ${remaining} seconds left`;
+      if (subtitle) subtitle.textContent = `Câu ${index + 1} · còn ${remaining} giây`;
       if (remaining <= 0) draw();
     }, 1000);
     draw();
@@ -436,7 +436,7 @@
         const correct = Number(button.dataset.fillAnswer) === word.id;
         if (correct) { markLearned(word); button.classList.add("correct"); }
         else button.classList.add("wrong");
-        $("#fill-feedback").textContent = correct ? "Great use of context!" : "The answer is " + word.word + ". Read the sentence again.";
+        $("#fill-feedback").textContent = correct ? "Bạn đã dùng từ đúng ngữ cảnh!" : "Đáp án là " + word.word + ". Hãy đọc lại câu nhé.";
         $$(".answer-option", stage).forEach(item => item.disabled = true);
         index++;
         setTimeout(draw, 1000);
@@ -446,7 +446,10 @@
   }
 
   function runListening() {
-    const deck = shuffle(words).slice(0, 6);
+    const topic = $("#practice-topic").value;
+    const band = $("#practice-band").value;
+    const pool = words.filter(w => (topic === "all" || w.topic === topic) && bandMatches(w.band, band));
+    const deck = shuffle(pool.length ? pool : words).slice(0, 6);
     let index = 0;
     const stage = $("#game-stage");
     const draw = () => {
@@ -465,7 +468,7 @@
         const correct = Number(button.dataset.listenAnswer) === word.id;
         if (correct) { markLearned(word); button.classList.add("correct"); }
         else button.classList.add("wrong");
-        $("#listen-feedback").textContent = correct ? "Bạn đã nghe chính xác!" : "Listen again: " + word.word;
+        $("#listen-feedback").textContent = correct ? "Bạn đã nghe chính xác!" : "Đáp án là: " + word.word;
         $$(".answer-option", stage).forEach(item => item.disabled = true);
         index++;
         setTimeout(draw, 1000);
@@ -492,7 +495,7 @@
         const answer = $("#spell-input").value.trim().toLowerCase();
         const correct = answer === word.word.toLowerCase();
         if (correct) markLearned(word);
-        $("#spell-feedback").textContent = correct ? "Bạn viết đúng chính tả!" : "Correct spelling: " + word.word;
+        $("#spell-feedback").textContent = correct ? "Bạn viết đúng chính tả!" : "Cách viết đúng: " + word.word;
         $("#spell-input").disabled = true;
         $("#spell-check").disabled = true;
         setTimeout(() => { index++; draw(); }, 1100);
