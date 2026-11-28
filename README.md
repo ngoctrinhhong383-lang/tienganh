@@ -3,7 +3,7 @@
 A responsive IELTS vocabulary learning website built with vanilla HTML, CSS and JavaScript.
 
 ## Features
-- **78 vocabulary entries** with IPA, English definitions, Vietnamese meanings, collocations, example sentences and memory hints.
+- **994 vocabulary entries** with IPA, English definitions, Vietnamese meanings, collocations, example sentences and memory hints.
 - **18 topic collections:** Education, Environment, Technology, Health, Society, Work, Culture, Tourism, Transport, Science, Food & Agriculture, Media, Government & Policy, Housing & Urban Life, Globalisation, Law, Family and Architecture.
 - Band filters and topic-based discovery.
 - Cambridge Dictionary and Oxford Learner's Dictionaries reference links.
@@ -49,3 +49,9 @@ Cambridge and Oxford dictionary pages are linked as external references. This pr
 - The Speaking page can call a secure server endpoint when `window.VOCA_AI_ENDPOINT` is configured. The endpoint receives JSON with `task`, `topic`, `part`, `question`, `answer`, `history`, and `targetBand`, and may return `{ "reply": "...", "feedback": "..." }`.
 - Do not put an AI provider API key in `app.js`, `index.html`, or any public GitHub file. Configure a server-side proxy and keep its key in a server secret. Without that endpoint, the page uses a clearly labelled practice-mode heuristic; it is not a real AI examiner and cannot reliably score pronunciation.
 - Browser speech recognition support varies by browser and device. Microphone access requires user permission.
+
+ 
+## Vocabulary scale and accuracy
+- The current bundled dataset contains 994 unique vocabulary records (not 170,000).
+- A 170,000-entry target is a long-term expansion goal, not a completed feature. The site must not inflate the count with duplicated words, invented definitions, or unverified translations.
+- Cambridge and Oxford remain linked reference services; their proprietary dictionary content is not bulk-copied. Large-scale expansion requires a licensed or clearly reusable source, deduplication, editorial validation, and staged imports.
