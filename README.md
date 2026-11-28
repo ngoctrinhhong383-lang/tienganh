@@ -52,6 +52,6 @@ Cambridge and Oxford dictionary pages are linked as external references. This pr
 
  
 ## Vocabulary scale and accuracy
-- The current bundled dataset contains 994 unique vocabulary records (not 170,000).
+- The current bundled dataset contains 994 vocabulary records (not 170,000).
 - A 170,000-entry target is a long-term expansion goal, not a completed feature. The site must not inflate the count with duplicated words, invented definitions, or unverified translations.
 - Cambridge and Oxford remain linked reference services; their proprietary dictionary content is not bulk-copied. Large-scale expansion requires a licensed or clearly reusable source, deduplication, editorial validation, and staged imports.
