@@ -147,7 +147,7 @@
       <div class="detail-label">EXAMPLE IN CONTEXT</div><div class="example-box">“${escapeHTML(word.example)}”</div>
       <div class="detail-label">USEFUL COLLOCATIONS</div><div class="collocation-list">${word.collocations.map(item => `<span class="collocation">${escapeHTML(item)}</span>`).join("")}</div>
       <div class="detail-label">MEMORY TIP</div><div class="detail-meaning">${escapeHTML(word.memory)}</div>
-      <div class="reference-links"><a href="https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(word.word)}" target="_blank" rel="noopener">Cambridge Dictionary ↗</a><a href="https://www.oxfordlearnersdictionaries.com/definition/english/${encodeURIComponent(word.word)}" target="_blank" rel="noopener">Oxford Learner's ↗</a></div>`;
+      <div class="reference-links"><a href="https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(word.word)}" target="_blank" rel="noopener">Cambridge Dictionary ↗</a><a href="https://www.oxfordlearnersdictionaries.com/definition/english/${encodeURIComponent(word.word)}" target="_blank" rel="noopener">Oxford Learner's ↗</a><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(word.word + ' English vocabulary example')}" target="_blank" rel="noopener">Video examples ↗</a></div>`;
   }
 
   function navigate(view) {
