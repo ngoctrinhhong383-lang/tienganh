@@ -584,6 +584,15 @@
     speakingRecognition.onend=()=>{$("#speaking-mic").classList.remove("recording");speakingRecognition=null;};speakingRecognition.start();$("#speaking-mic").classList.add("recording");
   }
 
+  function renderWritingVocabulary() {
+    const topic = $("#writing-topic").value;
+    const items = words.filter(word => word.topic === topic).slice(0, 12);
+    $("#writing-vocab-list").innerHTML = items.map(word =>
+      '<button type="button" class="collocation" data-writing-word="' + escapeHTML(word.word) + '">' +
+      escapeHTML(word.word) + " · " + escapeHTML(word.vi) + "</button>"
+    ).join("");
+  }
+
   function initEvents() {
     document.addEventListener("click", event => {
       const buddy = event.target.closest("[data-buddy]");
@@ -599,8 +608,7 @@
         } else if (area === "speaking") {
           navigate("speaking");
         } else if (area === "writing") {
-          navigate("practice");
-          showToast("Mochi đưa bạn đến khu vực luyện tập từ vựng và xây dựng câu.");
+          navigate("writing");
         }
         return;
       }
@@ -636,6 +644,20 @@
       }
     });
 
+
+    $("#writing-topic").addEventListener("change", renderWritingVocabulary);
+    $("#writing-vocab").addEventListener("click", renderWritingVocabulary);
+    $("#writing-draft").addEventListener("input", () => {
+      const count = $("#writing-draft").value.trim().split(/\\s+/).filter(Boolean).length;
+      $("#writing-count").textContent = count + " words";
+    });
+    document.addEventListener("click", event => {
+      const item = event.target.closest("[data-writing-word]");
+      if (!item) return;
+      const draft = $("#writing-draft");
+      draft.value += (draft.value && !/\\s$/.test(draft.value) ? " " : "") + item.dataset.writingWord;
+      draft.dispatchEvent(new Event("input"));
+    });
     ["speaking-start","speaking-send","speaking-mic"].forEach(id => $("#"+id).addEventListener("click", id === "speaking-start" ? startSpeaking : id === "speaking-send" ? submitSpeakingAnswer : toggleSpeakingMic));
     $("#speaking-answer").addEventListener("input", () => { const count = $("#speaking-answer").value.trim().split(/\s+/).filter(Boolean).length; $("#speaking-word-count").textContent = count + " words"; $("#speaking-send").disabled = !$("#speaking-answer").value.trim() || !speakingActive; });
     ["dictionary-search", "band-filter", "topic-filter"].forEach(id => {
@@ -650,6 +672,12 @@
       localStorage.setItem("vocab-theme", document.body.classList.contains("dark-mode") ? "dark" : "light");
     });
     document.addEventListener("keydown", event => {
+      const buddyCard = event.target.closest && event.target.closest("[data-buddy]");
+      if (buddyCard && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        buddyCard.click();
+        return;
+      }
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         navigate("dictionary");
@@ -662,7 +690,7 @@
     });
     window.addEventListener("hashchange", () => {
       const view = window.location.hash.slice(1);
-      if (["home", "dictionary", "practice", "games", "speaking", "saved", "progress"].includes(view)) navigate(view);
+      if (["home", "dictionary", "practice", "games", "speaking", "writing", "saved", "progress"].includes(view)) navigate(view);
     });
   }
 
