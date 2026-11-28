@@ -243,3 +243,42 @@ select{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0
 @media(max-width:560px){.prompt-grid{grid-template-columns:1fr}.prompt-card{min-height:0}}
 .dark-mode .prompt-card{background:#292c49;border-color:var(--line)}
 .dark-mode .prompt-card h4,.dark-mode .prompt-card p{color:var(--ink)}
+
+
+/* Speaking Studio */
+.speaking-layout{display:grid;grid-template-columns:minmax(240px,.72fr) minmax(0,1.5fr);gap:15px;align-items:start}
+.speaking-setup,.speaking-coach,.speaking-feedback{padding:20px}
+.speaking-setup label{display:grid;gap:7px;margin:17px 0;color:#999bb0;font-size:9px;font-weight:800;letter-spacing:.7px}
+.speaking-setup select{height:42px;width:100%;font-size:11px}
+.speaking-note{font-size:10px;color:#999bb0;line-height:1.7}
+.coach-top{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.coach-top img{width:54px;height:54px;object-fit:contain;background:#f2efff;border-radius:15px}
+.coach-top strong,.coach-top small{display:block}.coach-top strong{font-size:12px}.coach-top small{font-size:9px;color:#999bb0;margin-top:4px}
+.coach-live{margin-left:auto;font-size:8px;color:#4bb58d;font-weight:800}
+.speaking-conversation{height:390px;overflow:auto;padding:17px 3px;display:flex;flex-direction:column;gap:12px}
+.coach-bubble,.student-bubble{max-width:88%;padding:12px 14px;border-radius:13px;font-size:11px;line-height:1.7}
+.coach-bubble{background:#f2efff;color:#555172;align-self:flex-start;border-bottom-left-radius:4px}
+.student-bubble{background:#eaf8f2;color:#426c5c;align-self:flex-end;border-bottom-right-radius:4px}
+.coach-bubble strong,.student-bubble strong{font-size:9px;display:block;margin-bottom:4px;color:#7966e9}.student-bubble strong{color:#389b78}
+.coach-bubble p,.student-bubble p{margin:0;white-space:pre-wrap}
+.outline-card{background:#fff9e9;border:1px solid #f6ebca;border-radius:12px;padding:13px 15px;align-self:stretch;color:#69617b}
+.outline-card>span{font-size:8px;letter-spacing:1px;font-weight:800;color:#ba9850}
+.outline-card ol{padding-left:18px;margin:8px 0;font-size:10px;line-height:1.8}
+.outline-vocab b{font-size:9px}.outline-vocab p{font-size:9px;line-height:1.8;margin:5px 0 0}.outline-vocab em{font-style:normal;background:#fff;padding:3px 6px;border-radius:5px;margin:2px;display:inline-block}
+.speaking-input-area{border-top:1px solid var(--line);padding-top:13px}
+.speaking-input-row{display:flex;gap:8px;align-items:stretch}
+.speaking-input-row textarea{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit;font-size:11px;resize:vertical;background:var(--surface);color:var(--ink)}
+.mic-button{width:44px;height:auto;background:#f1edff;color:#7966e9}
+.mic-button.recording{background:#ffe6ec;color:#d44f73;animation:micPulse 1s infinite}
+@keyframes micPulse{50%{box-shadow:0 0 0 7px #f4b9ca55}}
+.speaking-actions{display:flex;justify-content:space-between;align-items:center;margin-top:9px}
+.speaking-actions>span{font-size:9px;color:#999bb0}.speaking-actions button:disabled{opacity:.45;cursor:not-allowed}
+.speaking-feedback{margin-top:15px}.speaking-feedback>p{font-size:11px;color:#888ba2;line-height:1.8}
+.score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}
+.score-grid>div{background:#f5f2ff;border-radius:10px;padding:12px;text-align:center}
+.score-grid b{display:block;font:800 22px Manrope;color:#7966e9}.score-grid small{font-size:8px;color:#8588a1}
+.dark-mode .coach-bubble{background:#302d50;color:#eeebff}.dark-mode .student-bubble{background:#203d39;color:#d9fff0}
+.dark-mode .outline-card{background:#393326;border-color:#51452d;color:#f4e8ca}.dark-mode .outline-vocab em{background:#51452d}
+.dark-mode .score-grid>div{background:#302d50}
+@media(max-width:900px){.speaking-layout{grid-template-columns:1fr}.speaking-setup{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.speaking-setup .card-heading,.speaking-setup .speaking-note,.speaking-setup button{grid-column:1/-1}}
+@media(max-width:560px){.speaking-setup{display:block}.speaking-conversation{height:340px}.score-grid{grid-template-columns:repeat(2,1fr)}.speaking-coach,.speaking-feedback,.speaking-setup{padding:14px}.coach-bubble,.student-bubble{max-width:96%}}
