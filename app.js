@@ -54,7 +54,7 @@
     toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
   }
 
-  const topicNames = { Education:"Giáo dục", Environment:"Môi trường", Technology:"Công nghệ", Health:"Sức khỏe", Society:"Xã hội", Work:"Công việc" };
+  const topicNames = {"Education":"Giáo dục","Environment":"Môi trường","Technology":"Công nghệ","Health":"Sức khỏe","Society":"Xã hội","Work":"Công việc","Culture":"Văn hóa","Tourism":"Du lịch","Transport":"Giao thông","Science":"Khoa học","Food":"Thực phẩm & Nông nghiệp","Media":"Truyền thông","Government":"Chính phủ & Chính sách","Housing":"Nhà ở & Đô thị","Globalisation":"Toàn cầu hóa","Law":"Pháp luật","Family":"Gia đình","Architecture":"Kiến trúc"};
   function topicLabel(topic) { return topicNames[topic] || topic; }
 
   function bandLabel(band) {
@@ -274,13 +274,13 @@
   }
 
   const gameDefinitions = [
-    { id:"flashcards", icon:"▣", title:"Flashcard studio", description:"Flip a card, learn a definition and remember it.", level:"ALL LEVELS", color:"#f0edff", ink:"#7966e9" },
+    { id:"flashcards", icon:"▣", title:"Thẻ ghi nhớ", description:"Lật thẻ, khám phá nghĩa và ghi nhớ từ mới.", level:"MỌI TRÌNH ĐỘ", color:"#f0edff", ink:"#7966e9" },
     { id:"matching", icon:"⌘", title:"Ghép từ", description:"Ghép từ tiếng Anh với nghĩa tiếng Việt chính xác.", level:"TRÒ CHƠI NHANH", color:"#e3f8ef", ink:"#4dbb95" },
     { id:"quiz", icon:"✦", title:"Thử thách tìm nghĩa", description:"Chọn nghĩa chính xác trước khi hết giờ.", level:"3 ĐÁP ÁN", color:"#fff0df", ink:"#e8a052" },
-    { id:"fill", icon:"✎", title:"Hoàn thành câu", description:"Complete an IELTS-style sentence with the right word.", level:"IN CONTEXT", color:"#ffeaf2", ink:"#df83a9" },
+    { id:"fill", icon:"✎", title:"Hoàn thành câu", description:"Chọn từ phù hợp để hoàn thành câu theo ngữ cảnh IELTS.", level:"THEO NGỮ CẢNH", color:"#ffeaf2", ink:"#df83a9" },
     { id:"listening", icon:"♫", title:"Luyện nghe", description:"Listen to a word and identify what you hear.", level:"AUDIO", color:"#e8f2ff", ink:"#5c9de0" },
-    { id:"spelling", icon:"Aa", title:"Spelling sprint", description:"Type the word you have just learned.", level:"SPELLING", color:"#f3edff", ink:"#9872dc" },
-    { id:"timed", icon:"◷", title:"60-second sprint", description:"Answer as many vocabulary questions as you can.", level:"TIMED", color:"#fff4dc", ink:"#d99a38" }
+    { id:"spelling", icon:"Aa", title:"Thử tài chính tả", description:"Gõ lại từ tiếng Anh bạn vừa học.", level:"CHÍNH TẢ", color:"#f3edff", ink:"#9872dc" },
+    { id:"timed", icon:"◷", title:"Thử thách 60 giây", description:"Trả lời thật nhiều câu hỏi từ vựng trong 60 giây.", level:"GIỚI HẠN THỜI GIAN", color:"#fff4dc", ink:"#d99a38" }
   ];
 
   function renderGames() {
@@ -309,13 +309,16 @@
   }
 
   function runFlashcards() {
-    const deck = shuffle(words).slice(0, 10);
+    const topic = $("#practice-topic").value;
+    const band = $("#practice-band").value;
+    const pool = words.filter(w => (topic === "all" || w.topic === topic) && bandMatches(w.band, band));
+    const deck = shuffle(pool.length ? pool : words).slice(0, 10);
     let index = 0;
     let flipped = false;
     const stage = $("#game-stage");
     const draw = () => {
       const word = deck[index];
-      stage.innerHTML = gameHeader("Flashcard studio", `Card ${index + 1} of ${deck.length}`) + `
+      stage.innerHTML = gameHeader("Thẻ ghi nhớ", `Card ${index + 1} of ${deck.length}`) + `
         <div class="game-prompt"><span class="eyebrow muted">TAP TO REVEAL</span><h2>${flipped ? escapeHTML(word.meaning) : escapeHTML(word.word)}</h2><p>${flipped ? escapeHTML(word.vi) : escapeHTML(word.phonetic) + " · " + escapeHTML(word.pos)}</p><button class="btn btn-soft" id="flip-card">${flipped ? "Hiện từ tiếng Anh" : "Xem nghĩa tiếng Việt"}</button><div style="margin-top:16px"><button class="small-action" id="flash-speak">♫ Listen</button> <button class="small-action" id="flash-next">I know this →</button></div></div>`;
       $("#flip-card").addEventListener("click", () => { flipped = !flipped; draw(); });
       $("#flash-speak").addEventListener("click", () => speak(word.word));
@@ -334,7 +337,10 @@
   }
 
   function runMatching() {
-    const chosen = shuffle(words).slice(0, 4);
+    const topic = $("#practice-topic").value;
+    const band = $("#practice-band").value;
+    const pool = words.filter(w => (topic === "all" || w.topic === topic) && bandMatches(w.band, band));
+    const chosen = shuffle(pool.length ? pool : words).slice(0, 4);
     const tiles = shuffle([
       ...chosen.map(word => ({ key: "w" + word.id, pair: word.id, label: word.word })),
       ...chosen.map(word => ({ key: "m" + word.id, pair: word.id, label: word.vi }))
@@ -371,7 +377,10 @@
     let index = 0;
     let timerId = null;
     const stage = $("#game-stage");
-    const questions = shuffle(words).slice(0, timed ? 30 : 5);
+    const topic = $("#practice-topic").value;
+    const band = $("#practice-band").value;
+    const pool = words.filter(w => (topic === "all" || w.topic === topic) && bandMatches(w.band, band));
+    const questions = shuffle(pool.length ? pool : words).slice(0, timed ? 30 : 5);
     const draw = () => {
       if (index >= questions.length || (timed && remaining <= 0)) {
         clearInterval(timerId);
@@ -404,7 +413,10 @@
   }
 
   function runFill() {
-    const deck = shuffle(words).slice(0, 6);
+    const topic = $("#practice-topic").value;
+    const band = $("#practice-band").value;
+    const pool = words.filter(w => (topic === "all" || w.topic === topic) && bandMatches(w.band, band));
+    const deck = shuffle(pool.length ? pool : words).slice(0, 6);
     let index = 0;
     const stage = $("#game-stage");
     const draw = () => {
@@ -440,7 +452,7 @@
     const draw = () => {
       if (index >= deck.length) {
         state.sessions++; persist(); renderStats();
-        stage.innerHTML = gameHeader("Listening lab complete") + '<div class="game-prompt"><h2>Your ears are getting sharper!</h2><button class="btn btn-primary" id="listen-again">Listen again ↗</button></div>';
+        stage.innerHTML = gameHeader("Hoàn thành phần luyện nghe") + '<div class="game-prompt"><h2>Your ears are getting sharper!</h2><button class="btn btn-primary" id="listen-again">Listen again ↗</button></div>';
         $("#listen-again").addEventListener("click", runListening);
         return;
       }
@@ -469,12 +481,12 @@
     const draw = () => {
       if (index >= deck.length) {
         state.sessions++; persist(); renderStats();
-        stage.innerHTML = gameHeader("Spelling sprint complete") + '<div class="game-prompt"><h2>Great spelling practice!</h2><button class="btn btn-primary" id="spell-again">Play again ↗</button></div>';
+        stage.innerHTML = gameHeader("Hoàn thành phần chính tả") + '<div class="game-prompt"><h2>Great spelling practice!</h2><button class="btn btn-primary" id="spell-again">Play again ↗</button></div>';
         $("#spell-again").addEventListener("click", runSpelling);
         return;
       }
       const word = deck[index];
-      stage.innerHTML = gameHeader("Spelling sprint", `Word ${index + 1} of ${deck.length}`) + `
+      stage.innerHTML = gameHeader("Thử tài chính tả", `Word ${index + 1} of ${deck.length}`) + `
         <div class="game-prompt"><span class="eyebrow muted">TYPE THE ENGLISH WORD</span><h2 style="font-size:16px">${escapeHTML(word.vi)}</h2><p>${escapeHTML(word.meaning)}</p><input id="spell-input" class="search-box" style="max-width:300px;height:43px;padding:0 12px" placeholder="Nhập đáp án..." autocomplete="off"><div style="margin-top:12px"><button class="btn btn-primary" id="spell-check">Check answer</button></div><div class="feedback" id="spell-feedback"></div></div>`;
       $("#spell-check").addEventListener("click", () => {
         const answer = $("#spell-input").value.trim().toLowerCase();
