@@ -27,6 +27,7 @@
         <a class="nav-link active" href="#home" data-view="home"><span>⌂</span> Tổng quan</a>
         <a class="nav-link" href="#dictionary" data-view="dictionary"><span>▤</span> Từ điển</a>
         <a class="nav-link" href="#practice" data-view="practice"><span>✦</span> Luyện tập</a>
+        <a class="nav-link" href="#speaking" data-view="speaking"><span>🎙</span> Speaking 1 vs 1 <b class="nav-count">NEW</b></a>
         <a class="nav-link" href="#games" data-view="games"><span>◈</span> Trò chơi <b class="nav-count">7</b></a>
         <a class="nav-link" href="#saved" data-view="saved"><span>♡</span> Từ đã lưu</a>
         <a class="nav-link" href="#progress" data-view="progress"><span>▥</span> Tiến độ</a>
@@ -143,6 +144,27 @@
         <div class="page-intro"><div class="eyebrow muted">HỌC QUA TRÒ CHƠI</div><h1>Biến việc học thành <span>niềm vui.</span></h1><p>7 cách học giúp ghi nhớ từ vựng lâu hơn.</p></div>
         <div class="games-grid" id="games-grid"></div>
         <div class="game-stage-wrap" id="game-stage-wrap"><div id="game-stage"></div></div>
+      </section>
+
+
+      <section class="view" id="view-speaking">
+        <div class="page-intro"><div class="eyebrow muted">VOCa SPEAKING STUDIO · LUYỆN NÓI TỪNG BƯỚC</div><h1>Speaking <span>1 vs 1.</span></h1><p>Luyện nói theo Part 1, Part 2, Part 3 với dàn ý gợi ý, đồng hồ luyện tập và phản hồi sau mỗi câu trả lời.</p></div>
+        <div class="speaking-layout">
+          <section class="content-card speaking-setup">
+            <div class="card-heading"><div><span class="eyebrow muted">CHỌN BUỔI LUYỆN</span><h3>Thiết lập phòng Speaking</h3></div><span class="pill pill-purple">Voca partner</span></div>
+            <label>CHỦ ĐỀ<select id="speaking-topic"></select></label>
+            <label>PHẦN THI<select id="speaking-part"><option value="1">Part 1 · Interview</option><option value="2">Part 2 · Long turn</option><option value="3">Part 3 · Discussion</option><option value="mix">Full practice · Part 1–3</option></select></label>
+            <label>MỤC TIÊU BAND<select id="speaking-band"><option value="6">Band 6–6.5</option><option value="7" selected>Band 7–7.5</option><option value="8">Band 8–9</option></select></label>
+            <button class="btn btn-primary full-btn" id="speaking-start">Bắt đầu 1 vs 1 ↗</button>
+            <p class="speaking-note">Bạn có thể trả lời bằng micro hoặc nhập câu trả lời. Trình duyệt có thể yêu cầu quyền micro.</p>
+          </section>
+          <section class="content-card speaking-coach">
+            <div class="coach-top"><img src="owl-mascot.svg" alt="Voca mascot"><div><strong>Voca · Speaking partner</strong><small id="coach-status">Đang chờ bạn bắt đầu</small></div><span class="coach-live">● READY</span></div>
+            <div id="speaking-conversation" class="speaking-conversation"><div class="coach-bubble"><strong>Voca</strong><p>Hi! Let's practise IELTS Speaking together. Chọn chủ đề và phần thi, mình sẽ đưa câu hỏi cùng dàn ý để bạn triển khai câu trả lời.</p></div><div class="outline-card"><span>GỢI Ý TRẢ LỜI SẼ HIỆN Ở ĐÂY</span><p>Hãy thử trả lời tự nhiên bằng ý của bạn, đừng học thuộc nguyên bài mẫu nhé.</p></div></div>
+            <div class="speaking-input-area"><div class="speaking-input-row"><textarea id="speaking-answer" rows="3" placeholder="Type your answer here, or use the microphone..."></textarea><button id="speaking-mic" class="icon-button mic-button" title="Dùng micro">🎙</button></div><div class="speaking-actions"><span id="speaking-word-count">0 words</span><button id="speaking-send" class="btn btn-primary" disabled>Gửi câu trả lời ↗</button></div></div>
+          </section>
+        </div>
+        <section class="content-card speaking-feedback" id="speaking-feedback"><div class="card-heading"><div><span class="eyebrow muted">COACHING NOTES</span><h3>Nhận xét sau khi trả lời</h3></div><span class="pill pill-mint">4 tiêu chí IELTS</span></div><p>Hoàn thành câu trả lời để xem nhận xét về Fluency, Vocabulary, Grammar và Pronunciation. Điểm ước lượng chỉ mang tính tham khảo, không phải điểm thi chính thức.</p></section>
       </section>
 
       <section class="view" id="view-saved">
