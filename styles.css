@@ -230,3 +230,16 @@ select{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0
 .dark-mode .topic-explorer-copy h3,.dark-mode .resource-copy h3{color:var(--ink)}
 .dark-mode .topic-chip,.dark-mode .resource-links a{background:#292c49;color:var(--ink);border-color:var(--line)}
 .dark-mode .exam-resources{background:linear-gradient(115deg,#34253d,#3b3428,#24354b);border-color:var(--line)}
+
+.prompt-library{margin:18px 0 25px;padding:23px}
+.prompt-intro{font-size:10px;color:#9295aa;margin:0 0 15px;max-width:850px}
+.prompt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.prompt-card{border-radius:15px;padding:15px 16px;min-height:150px;border:1px solid transparent}
+.prompt-card>span{font-size:8px;letter-spacing:1.2px;font-weight:800;color:#77718d}
+.prompt-card h4{font:800 13px Manrope,sans-serif;margin:9px 0 7px;color:#34304e}
+.prompt-card p{font-size:10px;line-height:1.75;color:#686b83;margin:0}
+.prompt-lilac{background:#f1edff;border-color:#e6ddff}.prompt-mint{background:#eafaf2;border-color:#d9f2e7}.prompt-blue{background:#edf5ff;border-color:#dfebff}.prompt-peach{background:#fff0e9;border-color:#ffe1d4}.prompt-yellow{background:#fff8e4;border-color:#f8edc9}.prompt-pink{background:#fff0f6;border-color:#f9deea}
+@media(max-width:1150px){.prompt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.prompt-grid{grid-template-columns:1fr}.prompt-card{min-height:0}}
+.dark-mode .prompt-card{background:#292c49;border-color:var(--line)}
+.dark-mode .prompt-card h4,.dark-mode .prompt-card p{color:var(--ink)}
