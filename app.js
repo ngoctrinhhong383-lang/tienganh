@@ -648,14 +648,14 @@
     $("#writing-topic").addEventListener("change", renderWritingVocabulary);
     $("#writing-vocab").addEventListener("click", renderWritingVocabulary);
     $("#writing-draft").addEventListener("input", () => {
-      const count = $("#writing-draft").value.trim().split(/\\s+/).filter(Boolean).length;
+      const count = $("#writing-draft").value.trim().split(/\s+/).filter(Boolean).length;
       $("#writing-count").textContent = count + " words";
     });
     document.addEventListener("click", event => {
       const item = event.target.closest("[data-writing-word]");
       if (!item) return;
       const draft = $("#writing-draft");
-      draft.value += (draft.value && !/\\s$/.test(draft.value) ? " " : "") + item.dataset.writingWord;
+      draft.value += (draft.value && !/\s$/.test(draft.value) ? " " : "") + item.dataset.writingWord;
       draft.dispatchEvent(new Event("input"));
     });
     ["speaking-start","speaking-send","speaking-mic"].forEach(id => $("#"+id).addEventListener("click", id === "speaking-start" ? startSpeaking : id === "speaking-send" ? submitSpeakingAnswer : toggleSpeakingMic));
