@@ -3,9 +3,9 @@
 A responsive IELTS vocabulary learning website built with vanilla HTML, CSS and JavaScript.
 
 ## Features
-- **994 vocabulary entries** with IPA, English definitions, Vietnamese meanings, collocations, example sentences and memory hints.
+- **2,024 searchable entries**: 994 original vocabulary records plus 1,030 collocation entries derived from the project's existing collocation lists. There are 2,000 distinct headwords/phrases after deduplication. Original vocabulary records include IPA, definitions, Vietnamese meanings, examples and memory hints; collocation entries are labelled as collocations and linked to their base word.
 - **18 topic collections:** Education, Environment, Technology, Health, Society, Work, Culture, Tourism, Transport, Science, Food & Agriculture, Media, Government & Policy, Housing & Urban Life, Globalisation, Law, Family and Architecture.
-- Band filters and topic-based discovery.
+- Band filters and topic-based discovery across vocabulary and collocations.
 - Cambridge Dictionary and Oxford Learner's Dictionaries reference links.
 - Seven interactive practice games: flashcards, word matching, meaning quiz, sentence builder, listening lab, spelling sprint and timed sprint.
 - Practice decks can be filtered by target band and topic.
@@ -55,3 +55,7 @@ Cambridge and Oxford dictionary pages are linked as external references. This pr
 - The current bundled dataset contains 994 records and 970 distinct word or phrase forms; some terms appear in more than one relevant topic. Record IDs have been checked and made unique. This is not 170,000 entries.
 - A 170,000-entry target is a long-term expansion goal, not a completed feature. The site must not inflate the count with duplicated words, invented definitions, or unverified translations.
 - Cambridge and Oxford remain linked reference services; their proprietary dictionary content is not bulk-copied. Large-scale expansion requires a licensed or clearly reusable source, deduplication, editorial validation, and staged imports.
+
+
+## Vocabulary count note
+The 2,024 records comprise 994 original vocabulary records and 1,030 collocation records. The collocation records are supplementary phrase-learning entries linked to their base vocabulary item; they are not 1,030 additional standalone dictionary definitions. Repeated headwords/phrases are deduplicated in the 2,000 distinct searchable terms count.
