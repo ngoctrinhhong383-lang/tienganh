@@ -54,6 +54,9 @@
     toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
   }
 
+  const topicNames = { Education:"Giáo dục", Environment:"Môi trường", Technology:"Công nghệ", Health:"Sức khỏe", Society:"Xã hội", Work:"Công việc" };
+  function topicLabel(topic) { return topicNames[topic] || topic; }
+
   function bandLabel(band) {
     if (band <= 5) return "Band 4–5";
     if (band <= 6) return "Band 6–6.5";
@@ -80,7 +83,7 @@
     $("#stat-streak").innerHTML = state.streak + ' <small>days</small>';
     $("#stat-saved").textContent = state.saved.length;
     $("#stat-sessions").textContent = state.sessions;
-    $("#streak-count").textContent = state.streak + (state.streak === 1 ? " day streak" : " day streak");
+    $("#streak-count").textContent = state.streak + " ngày học liên tiếp";
     $("#progress-learned").textContent = state.learned.length;
     $("#progress-sessions").textContent = state.sessions;
     const dailyCount = state.activity[today] || 0;
@@ -92,7 +95,7 @@
     const days = [...Array(7)].map((_, index) => {
       const date = new Date(Date.now() - (6 - index) * 86400000);
       const key = date.toISOString().slice(0, 10);
-      return { label: date.toLocaleDateString("en", { weekday: "short" }), value: state.activity[key] || 0 };
+      return { label: date.toLocaleDateString("vi-VN", { weekday: "short" }), value: state.activity[key] || 0 };
     });
     bars.innerHTML = days.map(day => `<div class="activity-column"><i style="height:${Math.max(5, Math.min(100, day.value * 12))}%"></i><small>${day.label}</small></div>`).join("");
   }
@@ -119,13 +122,13 @@
       const haystack = [word.word, word.meaning, word.vi, word.topic, word.example, ...word.collocations].join(" ").toLowerCase();
       return haystack.includes(query) && bandMatches(word.band, band) && (topic === "all" || word.topic === topic);
     });
-    $("#result-count").textContent = filtered.length + " words";
+    $("#result-count").textContent = filtered.length + " từ";
     $("#word-list").innerHTML = filtered.length ? filtered.map(word => `
       <button class="word-row ${selectedWordId === word.id ? "selected" : ""}" data-word-id="${word.id}">
         <span class="word-letter">${escapeHTML(word.word[0].toUpperCase())}</span>
-        <span class="word-row-copy"><strong>${escapeHTML(word.word)}</strong><small>${escapeHTML(word.vi)} · ${escapeHTML(word.topic)}</small></span>
+        <span class="word-row-copy"><strong>${escapeHTML(word.word)}</strong><small>${escapeHTML(word.vi)} · ${escapeHTML(topicLabel(word.topic))}</small></span>
         <span class="band-tag">${word.band}.0</span>
-      </button>`).join("") : '<div class="empty-state"><strong>No words found</strong>Try a different keyword or filter.</div>';
+      </button>`).join("") : '<div class="empty-state"><strong>Không tìm thấy từ phù hợp</strong>Thử từ khóa hoặc bộ lọc khác nhé.</div>';
     const selected = filtered.find(word => word.id === selectedWordId) || filtered[0];
     if (selected) {
       selectedWordId = selected.id;
@@ -142,7 +145,7 @@
       <div class="detail-top"><div><h2 class="detail-word">${escapeHTML(word.word)}</h2><div class="detail-phonetic">${escapeHTML(word.phonetic)} · ${escapeHTML(word.pos)} · ${bandLabel(word.band)}</div></div>
       <div class="detail-actions"><button class="small-action" data-speak="${escapeHTML(word.word)}" aria-label="Listen pronunciation">♫</button><button class="small-action" data-save-word="${word.id}">${isSaved ? "♥ Saved" : "♡ Save"}</button></div></div>
       <img class="detail-image" src="${word.image}" alt="Visual context for ${escapeHTML(word.word)}" loading="lazy">
-      <div class="detail-label">ENGLISH DEFINITION</div><div class="detail-meaning">${escapeHTML(word.meaning)}</div>
+      <div class="detail-label">GIẢI NGHĨA BẰNG TIẾNG ANH</div><div class="detail-meaning">${escapeHTML(word.meaning)}</div>
       <div class="detail-label">VIETNAMESE MEANING</div><div class="detail-meaning detail-translation">${escapeHTML(word.vi)}</div>
       <div class="detail-label">EXAMPLE IN CONTEXT</div><div class="example-box">“${escapeHTML(word.example)}”</div>
       <div class="detail-label">USEFUL COLLOCATIONS</div><div class="collocation-list">${word.collocations.map(item => `<span class="collocation">${escapeHTML(item)}</span>`).join("")}</div>
@@ -185,7 +188,7 @@
     const index = state.saved.indexOf(numericId);
     if (index >= 0) {
       state.saved.splice(index, 1);
-      showToast("Removed from your saved words.");
+      showToast("Đã bỏ từ khỏi danh sách đã lưu.");
     } else {
       state.saved.push(numericId);
       showToast("Added to your vocabulary collection!");
@@ -241,12 +244,12 @@
         button.classList.add("correct");
         practiceCorrect++;
         markLearned(word);
-        $("#practice-feedback").textContent = "Correct! Great job — keep it up.";
+        $("#practice-feedback").textContent = "Chính xác! Làm tốt lắm, tiếp tục nhé.";
       } else {
         button.classList.add("wrong");
         const right = $(`[data-answer="${word.id}"]`);
         if (right) right.classList.add("correct");
-        $("#practice-feedback").textContent = "Not quite. Review the meaning and try to remember it.";
+        $("#practice-feedback").textContent = "Chưa chính xác. Hãy xem lại nghĩa của từ nhé.";
       }
       $$(".answer-option").forEach(option => option.disabled = true);
       setTimeout(() => { practiceIndex++; renderPracticeQuestion(); }, 950);
@@ -275,7 +278,7 @@
     { id:"matching", icon:"⌘", title:"Word matching", description:"Match vocabulary with the correct meaning.", level:"QUICK GAME", color:"#e3f8ef", ink:"#4dbb95" },
     { id:"quiz", icon:"✦", title:"Meaning challenge", description:"Choose the best definition before time runs out.", level:"3 OPTIONS", color:"#fff0df", ink:"#e8a052" },
     { id:"fill", icon:"✎", title:"Sentence builder", description:"Complete an IELTS-style sentence with the right word.", level:"IN CONTEXT", color:"#ffeaf2", ink:"#df83a9" },
-    { id:"listening", icon:"♫", title:"Listening lab", description:"Listen to a word and identify what you hear.", level:"AUDIO", color:"#e8f2ff", ink:"#5c9de0" },
+    { id:"listening", icon:"♫", title:"Luyện nghe", description:"Listen to a word and identify what you hear.", level:"AUDIO", color:"#e8f2ff", ink:"#5c9de0" },
     { id:"spelling", icon:"Aa", title:"Spelling sprint", description:"Type the word you have just learned.", level:"SPELLING", color:"#f3edff", ink:"#9872dc" },
     { id:"timed", icon:"◷", title:"60-second sprint", description:"Answer as many vocabulary questions as you can.", level:"TIMED", color:"#fff4dc", ink:"#d99a38" }
   ];
@@ -313,7 +316,7 @@
     const draw = () => {
       const word = deck[index];
       stage.innerHTML = gameHeader("Flashcard studio", `Card ${index + 1} of ${deck.length}`) + `
-        <div class="game-prompt"><span class="eyebrow muted">TAP TO REVEAL</span><h2>${flipped ? escapeHTML(word.meaning) : escapeHTML(word.word)}</h2><p>${flipped ? escapeHTML(word.vi) : escapeHTML(word.phonetic) + " · " + escapeHTML(word.pos)}</p><button class="btn btn-soft" id="flip-card">${flipped ? "Show word" : "Reveal meaning"}</button><div style="margin-top:16px"><button class="small-action" id="flash-speak">♫ Listen</button> <button class="small-action" id="flash-next">I know this →</button></div></div>`;
+        <div class="game-prompt"><span class="eyebrow muted">TAP TO REVEAL</span><h2>${flipped ? escapeHTML(word.meaning) : escapeHTML(word.word)}</h2><p>${flipped ? escapeHTML(word.vi) : escapeHTML(word.phonetic) + " · " + escapeHTML(word.pos)}</p><button class="btn btn-soft" id="flip-card">${flipped ? "Hiện từ tiếng Anh" : "Xem nghĩa tiếng Việt"}</button><div style="margin-top:16px"><button class="small-action" id="flash-speak">♫ Listen</button> <button class="small-action" id="flash-next">I know this →</button></div></div>`;
       $("#flip-card").addEventListener("click", () => { flipped = !flipped; draw(); });
       $("#flash-speak").addEventListener("click", () => speak(word.word));
       $("#flash-next").addEventListener("click", () => {
@@ -322,7 +325,7 @@
         flipped = false;
         if (index >= deck.length) {
           state.sessions++; persist(); renderStats();
-          stage.innerHTML = gameHeader("Deck complete!") + '<div class="game-prompt"><h2>Beautiful progress!</h2><p>You reviewed ten vocabulary cards.</p><button class="btn btn-primary" id="flash-restart">Play again ↗</button></div>';
+          stage.innerHTML = gameHeader("Đã ôn xong bộ thẻ!") + '<div class="game-prompt"><h2>Beautiful progress!</h2><p>You reviewed ten vocabulary cards.</p><button class="btn btn-primary" id="flash-restart">Play again ↗</button></div>';
           $("#flash-restart").addEventListener("click", runFlashcards);
         } else draw();
       });
@@ -337,7 +340,7 @@
       ...chosen.map(word => ({ key: "m" + word.id, pair: word.id, label: word.vi }))
     ]);
     const stage = $("#game-stage");
-    stage.innerHTML = gameHeader("Word matching", "Select one English word and its Vietnamese meaning.") + '<div class="match-grid">' + tiles.map(tile => `<button class="match-tile" data-key="${tile.key}" data-pair="${tile.pair}">${escapeHTML(tile.label)}</button>`).join("") + '</div><div class="feedback" id="match-feedback"></div>';
+    stage.innerHTML = gameHeader("Word matching", "Chọn một từ tiếng Anh và ghép với nghĩa tiếng Việt tương ứng.") + '<div class="match-grid">' + tiles.map(tile => `<button class="match-tile" data-key="${tile.key}" data-pair="${tile.pair}">${escapeHTML(tile.label)}</button>`).join("") + '</div><div class="feedback" id="match-feedback"></div>';
     stage.querySelectorAll(".match-tile").forEach(tile => tile.addEventListener("click", () => {
       if (tile.classList.contains("matched") || matchSelection.includes(tile)) return;
       tile.classList.add("chosen");
@@ -356,7 +359,7 @@
         matchSelection = [];
         if ($$(".match-tile.matched", stage).length === 8) {
           state.sessions++; persist(); renderStats();
-          $("#match-feedback").textContent = "All pairs matched. Excellent work!";
+          $("#match-feedback").textContent = "Bạn đã ghép đúng tất cả các cặp. Tuyệt vời!";
         }
       }
     }));
@@ -373,7 +376,7 @@
       if (index >= questions.length || (timed && remaining <= 0)) {
         clearInterval(timerId);
         state.sessions++; persist(); renderStats();
-        stage.innerHTML = gameHeader("Challenge complete!") + `<div class="game-prompt"><h2>${score} correct answers</h2><p>You completed ${index} questions. Ready for another round?</p><button class="btn btn-primary" id="quiz-restart">Play again ↗</button></div>`;
+        stage.innerHTML = gameHeader("Hoàn thành thử thách!") + `<div class="game-prompt"><h2>${score} correct answers</h2><p>You completed ${index} questions. Ready for another round?</p><button class="btn btn-primary" id="quiz-restart">Play again ↗</button></div>`;
         $("#quiz-restart").addEventListener("click", () => runQuiz(timed));
         return;
       }
@@ -386,7 +389,7 @@
         if (correct) { score++; markLearned(word); button.classList.add("correct"); }
         else { button.classList.add("wrong"); const right = $(`[data-quiz-answer="${word.id}"]`, stage); if (right) right.classList.add("correct"); }
         $$(".answer-option", stage).forEach(item => item.disabled = true);
-        $("#quiz-feedback").textContent = correct ? "Correct! Score: " + score : "Keep learning! Score: " + score;
+        $("#quiz-feedback").textContent = correct ? "Chính xác! Điểm: " + score : "Cố gắng tiếp nhé! Điểm: " + score;
         index++;
         setTimeout(draw, 650);
       }));
@@ -443,14 +446,14 @@
       }
       const word = deck[index];
       const options = shuffle([word, ...shuffle(words.filter(item => item.id !== word.id)).slice(0, 3)]);
-      stage.innerHTML = gameHeader("Listening lab", `Audio question ${index + 1} of ${deck.length}`) + `
+      stage.innerHTML = gameHeader("Luyện nghe", `Audio question ${index + 1} of ${deck.length}`) + `
         <div class="game-prompt"><div class="practice-graphic">♫</div><h2>What word can you hear?</h2><button class="btn btn-primary" id="play-audio">▶ Play pronunciation</button><div class="answer-grid">${options.map(option => `<button class="answer-option" data-listen-answer="${option.id}">${escapeHTML(option.word)}</button>`).join("")}</div><div class="feedback" id="listen-feedback"></div></div>`;
       $("#play-audio").addEventListener("click", () => speak(word.word));
       $$(".answer-option", stage).forEach(button => button.addEventListener("click", () => {
         const correct = Number(button.dataset.listenAnswer) === word.id;
         if (correct) { markLearned(word); button.classList.add("correct"); }
         else button.classList.add("wrong");
-        $("#listen-feedback").textContent = correct ? "You heard it correctly!" : "Listen again: " + word.word;
+        $("#listen-feedback").textContent = correct ? "Bạn đã nghe chính xác!" : "Listen again: " + word.word;
         $$(".answer-option", stage).forEach(item => item.disabled = true);
         index++;
         setTimeout(draw, 1000);
@@ -472,12 +475,12 @@
       }
       const word = deck[index];
       stage.innerHTML = gameHeader("Spelling sprint", `Word ${index + 1} of ${deck.length}`) + `
-        <div class="game-prompt"><span class="eyebrow muted">TYPE THE ENGLISH WORD</span><h2 style="font-size:16px">${escapeHTML(word.vi)}</h2><p>${escapeHTML(word.meaning)}</p><input id="spell-input" class="search-box" style="max-width:300px;height:43px;padding:0 12px" placeholder="Type your answer..." autocomplete="off"><div style="margin-top:12px"><button class="btn btn-primary" id="spell-check">Check answer</button></div><div class="feedback" id="spell-feedback"></div></div>`;
+        <div class="game-prompt"><span class="eyebrow muted">TYPE THE ENGLISH WORD</span><h2 style="font-size:16px">${escapeHTML(word.vi)}</h2><p>${escapeHTML(word.meaning)}</p><input id="spell-input" class="search-box" style="max-width:300px;height:43px;padding:0 12px" placeholder="Nhập đáp án..." autocomplete="off"><div style="margin-top:12px"><button class="btn btn-primary" id="spell-check">Check answer</button></div><div class="feedback" id="spell-feedback"></div></div>`;
       $("#spell-check").addEventListener("click", () => {
         const answer = $("#spell-input").value.trim().toLowerCase();
         const correct = answer === word.word.toLowerCase();
         if (correct) markLearned(word);
-        $("#spell-feedback").textContent = correct ? "Perfect spelling!" : "Correct spelling: " + word.word;
+        $("#spell-feedback").textContent = correct ? "Bạn viết đúng chính tả!" : "Correct spelling: " + word.word;
         $("#spell-input").disabled = true;
         $("#spell-check").disabled = true;
         setTimeout(() => { index++; draw(); }, 1100);
@@ -552,7 +555,7 @@
 
   function init() {
     markVisit();
-    $("#today-label").textContent = new Date().toLocaleDateString("en", { weekday: "short", month: "short", day: "numeric" });
+    $("#today-label").textContent = new Date().toLocaleDateString("vi-VN", { weekday: "short", month: "short", day: "numeric" });
     if (localStorage.getItem("vocab-theme") === "dark") document.body.classList.add("dark-mode");
     renderStats();
     renderWordOfDay();
