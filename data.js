@@ -80,3 +80,1738 @@ window.VOCAB_DATA = [
 {"id":87,"word":"design","phonetic":"/dɪˈzaɪn/","pos":"noun","meaning":"the way something is planned and made","vi":"thiết kế","band":5,"topic":"Architecture","example":"Good urban design can make public spaces more welcoming.","collocations":["architectural design","modern design","design feature"],"synonym":"layout","image":"https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=900","memory":"Design shapes how a place looks and works."},
 {"id":88,"word":"residential","phonetic":"/ˌrezɪˈdenʃl/","pos":"adjective","meaning":"designed for people to live in rather than for business or industry","vi":"thuộc khu dân cư, nhà ở","band":7,"topic":"Architecture","example":"The city is planning a new residential area near the station.","collocations":["residential area","residential building","residential development"],"synonym":"housing-related","image":"https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=900","memory":"Residential describes places where people live."}
 ];
+
+/* Expanded original IELTS vocabulary set: topic-based entries, independently written. */
+window.VOCAB_DATA.push(...[
+  {
+    "id": 31,
+    "word": "academic",
+    "phonetic": "",
+    "pos": "adjective",
+    "meaning": "liên quan đến việc học tập, nghiên cứu hoặc giáo dục",
+    "vi": "học thuật",
+    "band": 6,
+    "topic": "Education",
+    "example": "Academic performance can be influenced by students' learning environments.",
+    "collocations": [
+      "academic achievement",
+      "academic research",
+      "academic year"
+    ],
+    "synonym": "scholarly",
+    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900",
+    "memory": "Connect “academic” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 32,
+    "word": "literacy",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Digital literacy is essential in modern education.",
+    "vi": "khả năng đọc viết; hiểu biết",
+    "band": null,
+    "topic": "Education",
+    "example": "digital literacy;financial literacy;basic literacy",
+    "collocations": [
+      "reading ability"
+    ],
+    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900",
+    "memory": "Connect “literacy” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 33,
+    "word": "scholarship",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "A scholarship can make higher education more accessible.",
+    "vi": "học bổng",
+    "band": null,
+    "topic": "Education",
+    "example": "win a scholarship;scholarship programme;merit-based scholarship",
+    "collocations": [
+      "grant"
+    ],
+    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900",
+    "memory": "Connect “scholarship” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 34,
+    "word": "tuition",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Some families struggle to pay university tuition fees.",
+    "vi": "học phí; sự giảng dạy",
+    "band": null,
+    "topic": "Education",
+    "example": "tuition fees;private tuition;tuition costs",
+    "collocations": [
+      "education fees"
+    ],
+    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900",
+    "memory": "Connect “tuition” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 35,
+    "word": "compulsory",
+    "phonetic": "",
+    "pos": "adjective",
+    "meaning": "Some countries make foreign-language lessons compulsory.",
+    "vi": "bắt buộc",
+    "band": null,
+    "topic": "Education",
+    "example": "compulsory education;compulsory subject;compulsory attendance",
+    "collocations": [
+      "mandatory"
+    ],
+    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900",
+    "memory": "Connect “compulsory” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 36,
+    "word": "dropout",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Financial difficulties can increase the school dropout rate.",
+    "vi": "người bỏ học; việc bỏ học",
+    "band": null,
+    "topic": "Education",
+    "example": "school dropout rate;dropout prevention;dropout numbers",
+    "collocations": [
+      "early leaver"
+    ],
+    "image": "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900",
+    "memory": "Connect “dropout” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 37,
+    "word": "emission",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Governments are introducing policies to reduce carbon emissions.",
+    "vi": "khí thải; sự phát thải",
+    "band": null,
+    "topic": "Environment",
+    "example": "carbon emissions;vehicle emissions;emission levels",
+    "collocations": [
+      "discharge"
+    ],
+    "image": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900",
+    "memory": "Connect “emission” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 38,
+    "word": "ecosystem",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Pollution can damage a fragile marine ecosystem.",
+    "vi": "hệ sinh thái",
+    "band": null,
+    "topic": "Environment",
+    "example": "marine ecosystem;ecosystem services;protect an ecosystem",
+    "collocations": [
+      "ecological system"
+    ],
+    "image": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900",
+    "memory": "Connect “ecosystem” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 39,
+    "word": "renewable",
+    "phonetic": "",
+    "pos": "adjective",
+    "meaning": "Solar power is a renewable source of energy.",
+    "vi": "có thể tái tạo",
+    "band": null,
+    "topic": "Environment",
+    "example": "renewable energy;renewable resources;renewable technology",
+    "collocations": [
+      "replenishable"
+    ],
+    "image": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900",
+    "memory": "Connect “renewable” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 40,
+    "word": "contamination",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Plastic waste contributes to ocean contamination.",
+    "vi": "sự ô nhiễm; nhiễm bẩn",
+    "band": null,
+    "topic": "Environment",
+    "example": "water contamination;soil contamination;chemical contamination",
+    "collocations": [
+      "pollution"
+    ],
+    "image": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900",
+    "memory": "Connect “contamination” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 41,
+    "word": "habitat",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Road construction may destroy the habitat of local wildlife.",
+    "vi": "môi trường sống",
+    "band": null,
+    "topic": "Environment",
+    "example": "natural habitat;habitat loss;wildlife habitat",
+    "collocations": [
+      "environment"
+    ],
+    "image": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900",
+    "memory": "Connect “habitat” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 42,
+    "word": "depletion",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Overfishing can lead to the depletion of marine resources.",
+    "vi": "sự cạn kiệt",
+    "band": null,
+    "topic": "Environment",
+    "example": "resource depletion;ozone depletion;depletion of reserves",
+    "collocations": [
+      "exhaustion"
+    ],
+    "image": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900",
+    "memory": "Connect “depletion” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 43,
+    "word": "automation",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Automation is changing the nature of many jobs.",
+    "vi": "sự tự động hóa",
+    "band": null,
+    "topic": "Technology",
+    "example": "industrial automation;automation technology;automated process",
+    "collocations": [
+      "mechanisation"
+    ],
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=900",
+    "memory": "Connect “automation” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 44,
+    "word": "cybersecurity",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Cybersecurity has become a priority for online services.",
+    "vi": "an ninh mạng",
+    "band": null,
+    "topic": "Technology",
+    "example": "cybersecurity measures;cybersecurity threats;data security",
+    "collocations": [
+      "digital security"
+    ],
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=900",
+    "memory": "Connect “cybersecurity” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 45,
+    "word": "algorithm",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "A recommendation algorithm can influence what users see online.",
+    "vi": "thuật toán",
+    "band": null,
+    "topic": "Technology",
+    "example": "search algorithm;algorithm design;algorithmic decision",
+    "collocations": [
+      "procedure"
+    ],
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=900",
+    "memory": "Connect “algorithm” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 46,
+    "word": "innovation",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Innovation can help businesses solve complex problems.",
+    "vi": "sự đổi mới; sáng kiến",
+    "band": null,
+    "topic": "Technology",
+    "example": "technological innovation;drive innovation;innovation process",
+    "collocations": [
+      "invention"
+    ],
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=900",
+    "memory": "Connect “innovation” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 47,
+    "word": "device",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Many students use digital devices to access learning materials.",
+    "vi": "thiết bị",
+    "band": null,
+    "topic": "Technology",
+    "example": "mobile device;electronic device;smart device",
+    "collocations": [
+      "gadget"
+    ],
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=900",
+    "memory": "Connect “device” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 48,
+    "word": "privacy",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Users should understand how apps collect personal data and protect their privacy.",
+    "vi": "quyền riêng tư",
+    "band": null,
+    "topic": "Technology",
+    "example": "online privacy;privacy settings;privacy concerns",
+    "collocations": [
+      "confidentiality"
+    ],
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=900",
+    "memory": "Connect “privacy” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 49,
+    "word": "nutrition",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Good nutrition supports children's growth and concentration.",
+    "vi": "dinh dưỡng",
+    "band": null,
+    "topic": "Health",
+    "example": "balanced nutrition;nutrition education;poor nutrition",
+    "collocations": [
+      "nourishment"
+    ],
+    "image": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900",
+    "memory": "Connect “nutrition” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 50,
+    "word": "sedentary",
+    "phonetic": "",
+    "pos": "adjective",
+    "meaning": "A sedentary lifestyle may affect long-term health.",
+    "vi": "ít vận động",
+    "band": null,
+    "topic": "Health",
+    "example": "sedentary lifestyle;sedentary behaviour;sedentary work",
+    "collocations": [
+      "inactive"
+    ],
+    "image": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900",
+    "memory": "Connect “sedentary” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 51,
+    "word": "prevention",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Prevention programmes can reduce the spread of disease.",
+    "vi": "sự phòng ngừa",
+    "band": null,
+    "topic": "Health",
+    "example": "disease prevention;early prevention;preventive measures",
+    "collocations": [
+      "protection"
+    ],
+    "image": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900",
+    "memory": "Connect “prevention” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 52,
+    "word": "wellbeing",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Schools should pay attention to students' emotional wellbeing.",
+    "vi": "sức khỏe và trạng thái hạnh phúc",
+    "band": null,
+    "topic": "Health",
+    "example": "mental wellbeing;personal wellbeing;overall wellbeing",
+    "collocations": [
+      "welfare"
+    ],
+    "image": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900",
+    "memory": "Connect “wellbeing” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 53,
+    "word": "diagnosis",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Early diagnosis can improve the effectiveness of treatment.",
+    "vi": "sự chẩn đoán",
+    "band": null,
+    "topic": "Health",
+    "example": "accurate diagnosis;medical diagnosis;early diagnosis",
+    "collocations": [
+      "identification"
+    ],
+    "image": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900",
+    "memory": "Connect “diagnosis” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 54,
+    "word": "outbreak",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Public information helps communities respond to disease outbreaks.",
+    "vi": "đợt bùng phát",
+    "band": null,
+    "topic": "Health",
+    "example": "disease outbreak;outbreak prevention;outbreak response",
+    "collocations": [
+      "eruption"
+    ],
+    "image": "https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=900",
+    "memory": "Connect “outbreak” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 55,
+    "word": "demographic",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "The survey focused on a younger demographic.",
+    "vi": "nhóm nhân khẩu học",
+    "band": null,
+    "topic": "Society",
+    "example": "target demographic;demographic change;age demographic",
+    "collocations": [
+      "population group"
+    ],
+    "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900",
+    "memory": "Connect “demographic” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 56,
+    "word": "poverty",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Access to education can help families escape poverty.",
+    "vi": "nghèo đói",
+    "band": null,
+    "topic": "Society",
+    "example": "child poverty;reduce poverty;poverty rate",
+    "collocations": [
+      "deprivation"
+    ],
+    "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900",
+    "memory": "Connect “poverty” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 57,
+    "word": "community",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Local community projects can strengthen social connections.",
+    "vi": "cộng đồng",
+    "band": null,
+    "topic": "Society",
+    "example": "local community;community support;community service",
+    "collocations": [
+      "society"
+    ],
+    "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900",
+    "memory": "Connect “community” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 58,
+    "word": "migration",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Migration can bring both opportunities and challenges to cities.",
+    "vi": "sự di cư",
+    "band": null,
+    "topic": "Society",
+    "example": "rural migration;international migration;migration patterns",
+    "collocations": [
+      "movement"
+    ],
+    "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900",
+    "memory": "Connect “migration” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 59,
+    "word": "diversity",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Cultural diversity can enrich public life.",
+    "vi": "sự đa dạng",
+    "band": null,
+    "topic": "Society",
+    "example": "cultural diversity;social diversity;promote diversity",
+    "collocations": [
+      "variety"
+    ],
+    "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900",
+    "memory": "Connect “diversity” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 60,
+    "word": "volunteer",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Volunteers provide valuable support to local organisations.",
+    "vi": "tình nguyện viên",
+    "band": null,
+    "topic": "Society",
+    "example": "volunteer work;community volunteer;volunteer programme",
+    "collocations": [
+      "helper"
+    ],
+    "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900",
+    "memory": "Connect “volunteer” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 61,
+    "word": "productivity",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Flexible schedules may improve employee productivity.",
+    "vi": "năng suất",
+    "band": null,
+    "topic": "Work",
+    "example": "workplace productivity;increase productivity;productivity level",
+    "collocations": [
+      "efficiency"
+    ],
+    "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=900",
+    "memory": "Connect “productivity” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 62,
+    "word": "occupation",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "People may change their occupation several times during their lives.",
+    "vi": "nghề nghiệp",
+    "band": null,
+    "topic": "Work",
+    "example": "professional occupation;full-time occupation;occupational choice",
+    "collocations": [
+      "profession"
+    ],
+    "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=900",
+    "memory": "Connect “occupation” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 63,
+    "word": "promotion",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Training can improve an employee's chances of promotion.",
+    "vi": "sự thăng chức; quảng bá",
+    "band": null,
+    "topic": "Work",
+    "example": "career promotion;promotion opportunity;promotion prospects",
+    "collocations": [
+      "advancement"
+    ],
+    "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=900",
+    "memory": "Connect “promotion” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 64,
+    "word": "workload",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "An excessive workload can affect work-life balance.",
+    "vi": "khối lượng công việc",
+    "band": null,
+    "topic": "Work",
+    "example": "heavy workload;manage a workload;workload pressure",
+    "collocations": [
+      "work burden"
+    ],
+    "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=900",
+    "memory": "Connect “workload” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 65,
+    "word": "remuneration",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Fair remuneration can help attract skilled workers.",
+    "vi": "thù lao",
+    "band": null,
+    "topic": "Work",
+    "example": "competitive remuneration;employee remuneration;remuneration package",
+    "collocations": [
+      "compensation"
+    ],
+    "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=900",
+    "memory": "Connect “remuneration” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 66,
+    "word": "apprenticeship",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "An apprenticeship allows young people to gain practical experience.",
+    "vi": "chương trình học nghề",
+    "band": null,
+    "topic": "Work",
+    "example": "apprenticeship scheme;complete an apprenticeship;apprenticeship training",
+    "collocations": [
+      "traineeship"
+    ],
+    "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=900",
+    "memory": "Connect “apprenticeship” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 67,
+    "word": "identity",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Language plays an important role in cultural identity.",
+    "vi": "bản sắc",
+    "band": null,
+    "topic": "Culture",
+    "example": "cultural identity;national identity;identity formation",
+    "collocations": [
+      "character"
+    ],
+    "image": "https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=900",
+    "memory": "Connect “identity” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 68,
+    "word": "ritual",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Wedding rituals vary widely between cultures.",
+    "vi": "nghi lễ; tập tục",
+    "band": null,
+    "topic": "Culture",
+    "example": "religious ritual;traditional ritual;perform a ritual",
+    "collocations": [
+      "ceremony"
+    ],
+    "image": "https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=900",
+    "memory": "Connect “ritual” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 69,
+    "word": "craftsmanship",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "The museum celebrates the craftsmanship of local artisans.",
+    "vi": "tay nghề thủ công",
+    "band": null,
+    "topic": "Culture",
+    "example": "traditional craftsmanship;excellent craftsmanship;craftsmanship skills",
+    "collocations": [
+      "artistry"
+    ],
+    "image": "https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=900",
+    "memory": "Connect “craftsmanship” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 70,
+    "word": "folklore",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Folklore helps preserve stories from earlier generations.",
+    "vi": "văn hóa dân gian",
+    "band": null,
+    "topic": "Culture",
+    "example": "local folklore;folk tales;traditional folklore",
+    "collocations": [
+      "oral tradition"
+    ],
+    "image": "https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=900",
+    "memory": "Connect “folklore” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 71,
+    "word": "artifact",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "The exhibition displays artifacts from ancient communities.",
+    "vi": "hiện vật",
+    "band": null,
+    "topic": "Culture",
+    "example": "historical artifact;museum artifact;ancient artifact",
+    "collocations": [
+      "object"
+    ],
+    "image": "https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=900",
+    "memory": "Connect “artifact” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 72,
+    "word": "contemporary",
+    "phonetic": "",
+    "pos": "adjective",
+    "meaning": "Contemporary art often reflects social change.",
+    "vi": "đương đại",
+    "band": null,
+    "topic": "Culture",
+    "example": "contemporary culture;contemporary art;contemporary society",
+    "collocations": [
+      "modern"
+    ],
+    "image": "https://images.unsplash.com/photo-1518998053901-5348d3961a04?w=900",
+    "memory": "Connect “contemporary” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 73,
+    "word": "accommodation",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Affordable accommodation is important for budget travellers.",
+    "vi": "chỗ ở",
+    "band": null,
+    "topic": "Tourism",
+    "example": "holiday accommodation;book accommodation;accommodation options",
+    "collocations": [
+      "lodging"
+    ],
+    "image": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=900",
+    "memory": "Connect “accommodation” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 74,
+    "word": "hospitality",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Local hospitality can make a destination more memorable.",
+    "vi": "lòng hiếu khách; ngành dịch vụ",
+    "band": null,
+    "topic": "Tourism",
+    "example": "warm hospitality;hospitality industry;hospitality sector",
+    "collocations": [
+      "welcome"
+    ],
+    "image": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=900",
+    "memory": "Connect “hospitality” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 75,
+    "word": "excursion",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "The school organised an excursion to a historical site.",
+    "vi": "chuyến tham quan ngắn",
+    "band": null,
+    "topic": "Tourism",
+    "example": "day excursion;school excursion;guided excursion",
+    "collocations": [
+      "outing"
+    ],
+    "image": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=900",
+    "memory": "Connect “excursion” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 76,
+    "word": "seasonal",
+    "phonetic": "",
+    "pos": "adjective",
+    "meaning": "Seasonal tourism creates temporary employment opportunities.",
+    "vi": "theo mùa",
+    "band": null,
+    "topic": "Tourism",
+    "example": "seasonal demand;seasonal tourism;seasonal worker",
+    "collocations": [
+      "periodic"
+    ],
+    "image": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=900",
+    "memory": "Connect “seasonal” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 77,
+    "word": "overcrowding",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Overcrowding can reduce the quality of visitors' experiences.",
+    "vi": "tình trạng quá đông",
+    "band": null,
+    "topic": "Tourism",
+    "example": "tourist overcrowding;urban overcrowding;prevent overcrowding",
+    "collocations": [
+      "congestion"
+    ],
+    "image": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=900",
+    "memory": "Connect “overcrowding” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 78,
+    "word": "itinerary",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "A well-planned itinerary can save travellers time.",
+    "vi": "lịch trình",
+    "band": null,
+    "topic": "Tourism",
+    "example": "travel itinerary;daily itinerary;flexible itinerary",
+    "collocations": [
+      "schedule"
+    ],
+    "image": "https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=900",
+    "memory": "Connect “itinerary” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 79,
+    "word": "commute",
+    "phonetic": "",
+    "pos": "verb",
+    "meaning": "Many residents commute by public transport.",
+    "vi": "đi lại hằng ngày",
+    "band": null,
+    "topic": "Transport",
+    "example": "daily commute;commute to work;long commute",
+    "collocations": [
+      "travel"
+    ],
+    "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900",
+    "memory": "Connect “commute” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 80,
+    "word": "congestion",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Road congestion is a major issue in large cities.",
+    "vi": "tình trạng ùn tắc",
+    "band": null,
+    "topic": "Transport",
+    "example": "traffic congestion;reduce congestion;congestion charge",
+    "collocations": [
+      "traffic jam"
+    ],
+    "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900",
+    "memory": "Connect “congestion” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 81,
+    "word": "pedestrian",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Pedestrians need safe crossings near schools.",
+    "vi": "người đi bộ",
+    "band": null,
+    "topic": "Transport",
+    "example": "pedestrian zone;pedestrian safety;pedestrian crossing",
+    "collocations": [
+      "walker"
+    ],
+    "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900",
+    "memory": "Connect “pedestrian” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 82,
+    "word": "accessibility",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Public transport accessibility matters to older residents.",
+    "vi": "khả năng tiếp cận",
+    "band": null,
+    "topic": "Transport",
+    "example": "transport accessibility;improve accessibility;wheelchair accessibility",
+    "collocations": [
+      "availability"
+    ],
+    "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900",
+    "memory": "Connect “accessibility” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 83,
+    "word": "fare",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Lower bus fares may encourage more people to use public transport.",
+    "vi": "giá vé",
+    "band": null,
+    "topic": "Transport",
+    "example": "bus fare;fare reduction;ticket fare",
+    "collocations": [
+      "ticket price"
+    ],
+    "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900",
+    "memory": "Connect “fare” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 84,
+    "word": "efficient",
+    "phonetic": "",
+    "pos": "adjective",
+    "meaning": "An efficient rail network can reduce travel times.",
+    "vi": "hiệu quả",
+    "band": null,
+    "topic": "Transport",
+    "example": "efficient transport;energy-efficient;cost-efficient",
+    "collocations": [
+      "effective"
+    ],
+    "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=900",
+    "memory": "Connect “efficient” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 85,
+    "word": "hypothesis",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Researchers tested the hypothesis through several experiments.",
+    "vi": "giả thuyết",
+    "band": null,
+    "topic": "Science",
+    "example": "test a hypothesis;scientific hypothesis;formulate a hypothesis",
+    "collocations": [
+      "theory"
+    ],
+    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=900",
+    "memory": "Connect “hypothesis” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 86,
+    "word": "evidence",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Scientific evidence should guide public decisions.",
+    "vi": "bằng chứng",
+    "band": null,
+    "topic": "Science",
+    "example": "gather evidence;strong evidence;evidence-based",
+    "collocations": [
+      "proof"
+    ],
+    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=900",
+    "memory": "Connect “evidence” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 87,
+    "word": "experiment",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "The experiment produced unexpected results.",
+    "vi": "thí nghiệm",
+    "band": null,
+    "topic": "Science",
+    "example": "conduct an experiment;controlled experiment;experimental result",
+    "collocations": [
+      "test"
+    ],
+    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=900",
+    "memory": "Connect “experiment” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 88,
+    "word": "research",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Further research is needed to understand the long-term effects.",
+    "vi": "nghiên cứu",
+    "band": null,
+    "topic": "Science",
+    "example": "scientific research;research findings;conduct research",
+    "collocations": [
+      "investigation"
+    ],
+    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=900",
+    "memory": "Connect “research” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 89,
+    "word": "species",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Some species are at risk because of habitat loss.",
+    "vi": "loài",
+    "band": null,
+    "topic": "Science",
+    "example": "endangered species;native species;species diversity",
+    "collocations": [
+      "kind"
+    ],
+    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=900",
+    "memory": "Connect “species” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 90,
+    "word": "breakthrough",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "The discovery represented a major scientific breakthrough.",
+    "vi": "bước đột phá",
+    "band": null,
+    "topic": "Science",
+    "example": "scientific breakthrough;medical breakthrough;research breakthrough",
+    "collocations": [
+      "advance"
+    ],
+    "image": "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=900",
+    "memory": "Connect “breakthrough” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 91,
+    "word": "agriculture",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Technology is changing modern agriculture.",
+    "vi": "nông nghiệp",
+    "band": null,
+    "topic": "Food",
+    "example": "sustainable agriculture;urban agriculture;agricultural sector",
+    "collocations": [
+      "farming"
+    ],
+    "image": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=900",
+    "memory": "Connect “agriculture” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 92,
+    "word": "harvest",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Heavy rain damaged the rice harvest.",
+    "vi": "mùa vụ; thu hoạch",
+    "band": null,
+    "topic": "Food",
+    "example": "annual harvest;harvest season;harvest crops",
+    "collocations": [
+      "crop gathering"
+    ],
+    "image": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=900",
+    "memory": "Connect “harvest” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 93,
+    "word": "nutritious",
+    "phonetic": "",
+    "pos": "adjective",
+    "meaning": "Schools can encourage children to choose nutritious meals.",
+    "vi": "bổ dưỡng",
+    "band": null,
+    "topic": "Food",
+    "example": "nutritious food;nutritious diet;highly nutritious",
+    "collocations": [
+      "wholesome"
+    ],
+    "image": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=900",
+    "memory": "Connect “nutritious” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 94,
+    "word": "processed",
+    "phonetic": "",
+    "pos": "adjective",
+    "meaning": "Some people try to reduce their consumption of processed food.",
+    "vi": "đã qua chế biến",
+    "band": null,
+    "topic": "Food",
+    "example": "processed food;highly processed;food processing",
+    "collocations": [
+      "manufactured"
+    ],
+    "image": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=900",
+    "memory": "Connect “processed” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 95,
+    "word": "shortage",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Drought can cause a shortage of fresh water for farms.",
+    "vi": "sự thiếu hụt",
+    "band": null,
+    "topic": "Food",
+    "example": "food shortage;water shortage;labour shortage",
+    "collocations": [
+      "lack"
+    ],
+    "image": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=900",
+    "memory": "Connect “shortage” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 96,
+    "word": "organic",
+    "phonetic": "",
+    "pos": "adjective",
+    "meaning": "Organic farming can support soil health when managed well.",
+    "vi": "hữu cơ",
+    "band": null,
+    "topic": "Food",
+    "example": "organic farming;organic produce;organic agriculture",
+    "collocations": [
+      "natural"
+    ],
+    "image": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=900",
+    "memory": "Connect “organic” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 97,
+    "word": "journalism",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Responsible journalism helps the public understand important issues.",
+    "vi": "ngành báo chí",
+    "band": null,
+    "topic": "Media",
+    "example": "investigative journalism;digital journalism;quality journalism",
+    "collocations": [
+      "reporting"
+    ],
+    "image": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900",
+    "memory": "Connect “journalism” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 98,
+    "word": "misinformation",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Media literacy helps people recognise misinformation.",
+    "vi": "thông tin sai lệch",
+    "band": null,
+    "topic": "Media",
+    "example": "spread misinformation;online misinformation;misinformation campaign",
+    "collocations": [
+      "false information"
+    ],
+    "image": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900",
+    "memory": "Connect “misinformation” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 99,
+    "word": "broadcast",
+    "phonetic": "",
+    "pos": "verb",
+    "meaning": "The interview will be broadcast tomorrow evening.",
+    "vi": "phát sóng",
+    "band": null,
+    "topic": "Media",
+    "example": "live broadcast;broadcast news;broadcast a programme",
+    "collocations": [
+      "transmit"
+    ],
+    "image": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900",
+    "memory": "Connect “broadcast” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 100,
+    "word": "audience",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Online creators often interact directly with their audience.",
+    "vi": "khán giả",
+    "band": null,
+    "topic": "Media",
+    "example": "target audience;large audience;audience engagement",
+    "collocations": [
+      "viewers"
+    ],
+    "image": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900",
+    "memory": "Connect “audience” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 101,
+    "word": "headline",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "A clear headline helps readers understand the main story.",
+    "vi": "tiêu đề tin tức",
+    "band": null,
+    "topic": "Media",
+    "example": "news headline;front-page headline;write a headline",
+    "collocations": [
+      "title"
+    ],
+    "image": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900",
+    "memory": "Connect “headline” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 102,
+    "word": "coverage",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "The event received extensive media coverage.",
+    "vi": "sự đưa tin",
+    "band": null,
+    "topic": "Media",
+    "example": "media coverage;news coverage;live coverage",
+    "collocations": [
+      "reporting"
+    ],
+    "image": "https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=900",
+    "memory": "Connect “coverage” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 103,
+    "word": "policy",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "The government introduced a policy to improve air quality.",
+    "vi": "chính sách",
+    "band": null,
+    "topic": "Government",
+    "example": "public policy;education policy;policy reform",
+    "collocations": [
+      "guideline"
+    ],
+    "image": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900",
+    "memory": "Connect “policy” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 104,
+    "word": "regulation",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Stricter regulations may reduce industrial pollution.",
+    "vi": "quy định",
+    "band": null,
+    "topic": "Government",
+    "example": "government regulation;safety regulation;introduce regulations",
+    "collocations": [
+      "rule"
+    ],
+    "image": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900",
+    "memory": "Connect “regulation” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 105,
+    "word": "subsidy",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Subsidies can make renewable energy more affordable.",
+    "vi": "trợ cấp",
+    "band": null,
+    "topic": "Government",
+    "example": "government subsidy;energy subsidy;provide a subsidy",
+    "collocations": [
+      "financial support"
+    ],
+    "image": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900",
+    "memory": "Connect “subsidy” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 106,
+    "word": "welfare",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Social welfare programmes support vulnerable families.",
+    "vi": "phúc lợi",
+    "band": null,
+    "topic": "Government",
+    "example": "social welfare;welfare system;public welfare",
+    "collocations": [
+      "wellbeing"
+    ],
+    "image": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900",
+    "memory": "Connect “welfare” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 107,
+    "word": "implement",
+    "phonetic": "",
+    "pos": "verb",
+    "meaning": "Authorities need to implement the policy effectively.",
+    "vi": "thực hiện; triển khai",
+    "band": null,
+    "topic": "Government",
+    "example": "implement a policy;implement changes;fully implement",
+    "collocations": [
+      "carry out"
+    ],
+    "image": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900",
+    "memory": "Connect “implement” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 108,
+    "word": "accountability",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Public accountability can strengthen trust in institutions.",
+    "vi": "trách nhiệm giải trình",
+    "band": null,
+    "topic": "Government",
+    "example": "public accountability;ensure accountability;accountability measures",
+    "collocations": [
+      "responsibility"
+    ],
+    "image": "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=900",
+    "memory": "Connect “accountability” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 109,
+    "word": "affordable",
+    "phonetic": "",
+    "pos": "adjective",
+    "meaning": "Affordable housing is a priority in many large cities.",
+    "vi": "có giá phải chăng",
+    "band": null,
+    "topic": "Housing",
+    "example": "affordable housing;affordable rent;affordable homes",
+    "collocations": [
+      "reasonably priced"
+    ],
+    "image": "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=900",
+    "memory": "Connect “affordable” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 110,
+    "word": "residential",
+    "phonetic": "",
+    "pos": "adjective",
+    "meaning": "The city plans to develop a new residential area.",
+    "vi": "thuộc khu dân cư",
+    "band": null,
+    "topic": "Housing",
+    "example": "residential area;residential building;residential district",
+    "collocations": [
+      "housing"
+    ],
+    "image": "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=900",
+    "memory": "Connect “residential” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 111,
+    "word": "suburb",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Many families move to the suburbs for more space.",
+    "vi": "vùng ngoại ô",
+    "band": null,
+    "topic": "Housing",
+    "example": "outer suburb;suburban area;live in the suburbs",
+    "collocations": [
+      "outlying area"
+    ],
+    "image": "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=900",
+    "memory": "Connect “suburb” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 112,
+    "word": "rent",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Rising rent can place pressure on young workers.",
+    "vi": "tiền thuê nhà",
+    "band": null,
+    "topic": "Housing",
+    "example": "monthly rent;rent increase;pay rent",
+    "collocations": [
+      "rental payment"
+    ],
+    "image": "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=900",
+    "memory": "Connect “rent” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 113,
+    "word": "facility",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "New housing developments should include public facilities.",
+    "vi": "cơ sở vật chất",
+    "band": null,
+    "topic": "Housing",
+    "example": "public facility;sports facility;community facility",
+    "collocations": [
+      "amenity"
+    ],
+    "image": "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=900",
+    "memory": "Connect “facility” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 114,
+    "word": "urban planning",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Good urban planning can create safer neighbourhoods.",
+    "vi": "quy hoạch đô thị",
+    "band": null,
+    "topic": "Housing",
+    "example": "urban planning policy;sustainable urban planning;urban planning process",
+    "collocations": [
+      "city planning"
+    ],
+    "image": "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=900",
+    "memory": "Connect “urban planning” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 115,
+    "word": "globalisation",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Globalisation has increased international trade.",
+    "vi": "toàn cầu hóa",
+    "band": null,
+    "topic": "Globalisation",
+    "example": "economic globalisation;globalisation process;effects of globalisation",
+    "collocations": [
+      "internationalisation"
+    ],
+    "image": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900",
+    "memory": "Connect “globalisation” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 116,
+    "word": "interdependence",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Global supply chains create economic interdependence.",
+    "vi": "sự phụ thuộc lẫn nhau",
+    "band": null,
+    "topic": "Globalisation",
+    "example": "global interdependence;mutual interdependence;economic interdependence",
+    "collocations": [
+      "mutual reliance"
+    ],
+    "image": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900",
+    "memory": "Connect “interdependence” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 117,
+    "word": "multinational",
+    "phonetic": "",
+    "pos": "adjective",
+    "meaning": "Multinational companies can create jobs in developing economies.",
+    "vi": "đa quốc gia",
+    "band": null,
+    "topic": "Globalisation",
+    "example": "multinational company;multinational corporation;multinational business",
+    "collocations": [
+      "international"
+    ],
+    "image": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900",
+    "memory": "Connect “multinational” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 118,
+    "word": "trade",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "International trade can expand consumer choice.",
+    "vi": "thương mại",
+    "band": null,
+    "topic": "Globalisation",
+    "example": "foreign trade;free trade;trade agreement",
+    "collocations": [
+      "commerce"
+    ],
+    "image": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900",
+    "memory": "Connect “trade” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 119,
+    "word": "cultural exchange",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Student exchanges encourage cultural exchange.",
+    "vi": "giao lưu văn hóa",
+    "band": null,
+    "topic": "Globalisation",
+    "example": "international cultural exchange;promote cultural exchange;cultural exchange programme",
+    "collocations": [
+      "cross-cultural interaction"
+    ],
+    "image": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900",
+    "memory": "Connect “cultural exchange” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 120,
+    "word": "outsourcing",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Outsourcing can reduce costs but may affect local employment.",
+    "vi": "thuê ngoài",
+    "band": null,
+    "topic": "Globalisation",
+    "example": "business outsourcing;outsource services;outsourcing strategy",
+    "collocations": [
+      "contracting out"
+    ],
+    "image": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900",
+    "memory": "Connect “outsourcing” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 121,
+    "word": "legislation",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "New legislation aims to improve consumer protection.",
+    "vi": "luật pháp; văn bản pháp luật",
+    "band": null,
+    "topic": "Law",
+    "example": "pass legislation;environmental legislation;proposed legislation",
+    "collocations": [
+      "law"
+    ],
+    "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900",
+    "memory": "Connect “legislation” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 122,
+    "word": "justice",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Equal access to justice is important in every society.",
+    "vi": "công lý",
+    "band": null,
+    "topic": "Law",
+    "example": "social justice;justice system;access to justice",
+    "collocations": [
+      "fairness"
+    ],
+    "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900",
+    "memory": "Connect “justice” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 123,
+    "word": "violation",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "The company was investigated for a safety violation.",
+    "vi": "sự vi phạm",
+    "band": null,
+    "topic": "Law",
+    "example": "traffic violation;human rights violation;violation of rules",
+    "collocations": [
+      "breach"
+    ],
+    "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900",
+    "memory": "Connect “violation” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 124,
+    "word": "rights",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Education can help people understand their rights.",
+    "vi": "quyền",
+    "band": null,
+    "topic": "Law",
+    "example": "human rights;legal rights;protect rights",
+    "collocations": [
+      "entitlements"
+    ],
+    "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900",
+    "memory": "Connect “rights” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 125,
+    "word": "enforcement",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Effective enforcement is needed to reduce illegal dumping.",
+    "vi": "việc thực thi",
+    "band": null,
+    "topic": "Law",
+    "example": "law enforcement;strict enforcement;enforcement agency",
+    "collocations": [
+      "implementation"
+    ],
+    "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900",
+    "memory": "Connect “enforcement” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 126,
+    "word": "legitimate",
+    "phonetic": "",
+    "pos": "adjective",
+    "meaning": "Citizens should have legitimate ways to express disagreement.",
+    "vi": "hợp pháp; chính đáng",
+    "band": null,
+    "topic": "Law",
+    "example": "legitimate concern;legitimate authority;legitimate reason",
+    "collocations": [
+      "lawful"
+    ],
+    "image": "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=900",
+    "memory": "Connect “legitimate” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 127,
+    "word": "household",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Many households are trying to save energy.",
+    "vi": "hộ gia đình",
+    "band": null,
+    "topic": "Family",
+    "example": "household income;household responsibilities;household budget",
+    "collocations": [
+      "family unit"
+    ],
+    "image": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=900",
+    "memory": "Connect “household” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 128,
+    "word": "upbringing",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "A supportive upbringing can build confidence.",
+    "vi": "sự nuôi dạy",
+    "band": null,
+    "topic": "Family",
+    "example": "strict upbringing;family upbringing;childhood upbringing",
+    "collocations": [
+      "child-rearing"
+    ],
+    "image": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=900",
+    "memory": "Connect “upbringing” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 129,
+    "word": "generation",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Different generations may have different attitudes to work.",
+    "vi": "thế hệ",
+    "band": null,
+    "topic": "Family",
+    "example": "younger generation;older generation;future generations",
+    "collocations": [
+      "age group"
+    ],
+    "image": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=900",
+    "memory": "Connect “generation” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 130,
+    "word": "nurture",
+    "phonetic": "",
+    "pos": "verb",
+    "meaning": "Parents can nurture curiosity by reading with children.",
+    "vi": "nuôi dưỡng; vun đắp",
+    "band": null,
+    "topic": "Family",
+    "example": "nurture talent;nurture creativity;nurture a relationship",
+    "collocations": [
+      "foster"
+    ],
+    "image": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=900",
+    "memory": "Connect “nurture” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 131,
+    "word": "bond",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Shared activities can strengthen family bonds.",
+    "vi": "mối gắn kết",
+    "band": null,
+    "topic": "Family",
+    "example": "close bond;family bond;emotional bond",
+    "collocations": [
+      "connection"
+    ],
+    "image": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=900",
+    "memory": "Connect “bond” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 132,
+    "word": "caregiver",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Caregivers often need access to reliable community services.",
+    "vi": "người chăm sóc",
+    "band": null,
+    "topic": "Family",
+    "example": "primary caregiver;professional caregiver;caregiver support",
+    "collocations": [
+      "carer"
+    ],
+    "image": "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=900",
+    "memory": "Connect “caregiver” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 133,
+    "word": "landmark",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "The old theatre has become a city landmark.",
+    "vi": "địa danh/công trình nổi bật",
+    "band": null,
+    "topic": "Architecture",
+    "example": "historic landmark;landmark building;famous landmark",
+    "collocations": [
+      "monument"
+    ],
+    "image": "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=900",
+    "memory": "Connect “landmark” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 134,
+    "word": "renovation",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "The renovation preserved the building's original character.",
+    "vi": "sự cải tạo",
+    "band": null,
+    "topic": "Architecture",
+    "example": "major renovation;building renovation;renovation project",
+    "collocations": [
+      "refurbishment"
+    ],
+    "image": "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=900",
+    "memory": "Connect “renovation” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 135,
+    "word": "architectural",
+    "phonetic": "",
+    "pos": "adjective",
+    "meaning": "The city is known for its architectural diversity.",
+    "vi": "thuộc kiến trúc",
+    "band": null,
+    "topic": "Architecture",
+    "example": "architectural style;architectural design;architectural feature",
+    "collocations": [
+      "structural"
+    ],
+    "image": "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=900",
+    "memory": "Connect “architectural” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 136,
+    "word": "structure",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "The structure was designed to withstand strong winds.",
+    "vi": "cấu trúc; công trình",
+    "band": null,
+    "topic": "Architecture",
+    "example": "steel structure;historic structure;building structure",
+    "collocations": [
+      "construction"
+    ],
+    "image": "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=900",
+    "memory": "Connect “structure” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 137,
+    "word": "spacious",
+    "phonetic": "",
+    "pos": "adjective",
+    "meaning": "Open-plan designs can make small homes feel more spacious.",
+    "vi": "rộng rãi",
+    "band": null,
+    "topic": "Architecture",
+    "example": "spacious interior;spacious room;light and spacious",
+    "collocations": [
+      "roomy"
+    ],
+    "image": "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=900",
+    "memory": "Connect “spacious” with its meaning and practise using it in a sentence."
+  },
+  {
+    "id": 138,
+    "word": "heritage",
+    "phonetic": "",
+    "pos": "noun",
+    "meaning": "Historic architecture is part of a city's shared heritage.",
+    "vi": "di sản",
+    "band": null,
+    "topic": "Architecture",
+    "example": "architectural heritage;heritage building;preserve heritage",
+    "collocations": [
+      "legacy"
+    ],
+    "image": "https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=900",
+    "memory": "Connect “heritage” with its meaning and practise using it in a sentence."
+  }
+]);
