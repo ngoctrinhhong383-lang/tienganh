@@ -275,9 +275,9 @@
 
   const gameDefinitions = [
     { id:"flashcards", icon:"▣", title:"Flashcard studio", description:"Flip a card, learn a definition and remember it.", level:"ALL LEVELS", color:"#f0edff", ink:"#7966e9" },
-    { id:"matching", icon:"⌘", title:"Word matching", description:"Match vocabulary with the correct meaning.", level:"QUICK GAME", color:"#e3f8ef", ink:"#4dbb95" },
-    { id:"quiz", icon:"✦", title:"Meaning challenge", description:"Choose the best definition before time runs out.", level:"3 OPTIONS", color:"#fff0df", ink:"#e8a052" },
-    { id:"fill", icon:"✎", title:"Sentence builder", description:"Complete an IELTS-style sentence with the right word.", level:"IN CONTEXT", color:"#ffeaf2", ink:"#df83a9" },
+    { id:"matching", icon:"⌘", title:"Ghép từ", description:"Ghép từ tiếng Anh với nghĩa tiếng Việt chính xác.", level:"TRÒ CHƠI NHANH", color:"#e3f8ef", ink:"#4dbb95" },
+    { id:"quiz", icon:"✦", title:"Thử thách tìm nghĩa", description:"Chọn nghĩa chính xác trước khi hết giờ.", level:"3 ĐÁP ÁN", color:"#fff0df", ink:"#e8a052" },
+    { id:"fill", icon:"✎", title:"Hoàn thành câu", description:"Complete an IELTS-style sentence with the right word.", level:"IN CONTEXT", color:"#ffeaf2", ink:"#df83a9" },
     { id:"listening", icon:"♫", title:"Luyện nghe", description:"Listen to a word and identify what you hear.", level:"AUDIO", color:"#e8f2ff", ink:"#5c9de0" },
     { id:"spelling", icon:"Aa", title:"Spelling sprint", description:"Type the word you have just learned.", level:"SPELLING", color:"#f3edff", ink:"#9872dc" },
     { id:"timed", icon:"◷", title:"60-second sprint", description:"Answer as many vocabulary questions as you can.", level:"TIMED", color:"#fff4dc", ink:"#d99a38" }
@@ -340,7 +340,7 @@
       ...chosen.map(word => ({ key: "m" + word.id, pair: word.id, label: word.vi }))
     ]);
     const stage = $("#game-stage");
-    stage.innerHTML = gameHeader("Word matching", "Chọn một từ tiếng Anh và ghép với nghĩa tiếng Việt tương ứng.") + '<div class="match-grid">' + tiles.map(tile => `<button class="match-tile" data-key="${tile.key}" data-pair="${tile.pair}">${escapeHTML(tile.label)}</button>`).join("") + '</div><div class="feedback" id="match-feedback"></div>';
+    stage.innerHTML = gameHeader("Ghép từ", "Chọn một từ tiếng Anh và ghép với nghĩa tiếng Việt tương ứng.") + '<div class="match-grid">' + tiles.map(tile => `<button class="match-tile" data-key="${tile.key}" data-pair="${tile.pair}">${escapeHTML(tile.label)}</button>`).join("") + '</div><div class="feedback" id="match-feedback"></div>';
     stage.querySelectorAll(".match-tile").forEach(tile => tile.addEventListener("click", () => {
       if (tile.classList.contains("matched") || matchSelection.includes(tile)) return;
       tile.classList.add("chosen");
@@ -382,7 +382,7 @@
       }
       const word = questions[index];
       const options = shuffle([word, ...shuffle(words.filter(item => item.id !== word.id)).slice(0, 3)]);
-      stage.innerHTML = gameHeader(timed ? "60-second sprint" : "Meaning challenge", `Question ${index + 1} · ${timed ? remaining + " seconds left" : "5 questions"}`) + `
+      stage.innerHTML = gameHeader(timed ? "60-second sprint" : "Thử thách tìm nghĩa", `Question ${index + 1} · ${timed ? remaining + " seconds left" : "5 questions"}`) + `
         <div class="game-prompt"><span class="eyebrow muted">WHAT DOES THIS WORD MEAN?</span><h2>${escapeHTML(word.word)}</h2><div class="answer-grid">${options.map(option => `<button class="answer-option" data-quiz-answer="${option.id}">${escapeHTML(option.meaning)}</button>`).join("")}</div><div class="feedback" id="quiz-feedback">Score: ${score}</div></div>`;
       $$(".answer-option", stage).forEach(button => button.addEventListener("click", () => {
         const correct = Number(button.dataset.quizAnswer) === word.id;
@@ -410,7 +410,7 @@
     const draw = () => {
       if (index >= deck.length) {
         state.sessions++; persist(); renderStats();
-        stage.innerHTML = gameHeader("Sentence builder complete") + '<div class="game-prompt"><h2>Well done!</h2><p>You practised six words in context.</p><button class="btn btn-primary" id="fill-again">Play again ↗</button></div>';
+        stage.innerHTML = gameHeader("Hoàn thành trò chơi điền từ") + '<div class="game-prompt"><h2>Well done!</h2><p>You practised six words in context.</p><button class="btn btn-primary" id="fill-again">Play again ↗</button></div>';
         $("#fill-again").addEventListener("click", runFill);
         return;
       }
@@ -418,7 +418,7 @@
       const sentence = word.example.replace(new RegExp(word.word, "ig"), "________");
       const distractors = shuffle(words.filter(item => item.id !== word.id)).slice(0, 3);
       const options = shuffle([word, ...distractors]);
-      stage.innerHTML = gameHeader("Sentence builder", `Sentence ${index + 1} of ${deck.length}`) + `
+      stage.innerHTML = gameHeader("Hoàn thành câu", `Sentence ${index + 1} of ${deck.length}`) + `
         <div class="game-prompt"><span class="eyebrow muted">COMPLETE THE SENTENCE</span><h2 style="font-size:17px;font-weight:600">${escapeHTML(sentence)}</h2><div class="answer-grid">${options.map(option => `<button class="answer-option" data-fill-answer="${option.id}">${escapeHTML(option.word)}</button>`).join("")}</div><div class="feedback" id="fill-feedback"></div></div>`;
       $$(".answer-option", stage).forEach(button => button.addEventListener("click", () => {
         const correct = Number(button.dataset.fillAnswer) === word.id;
