@@ -56,6 +56,7 @@
 
   const topicNames = {"Education":"Giáo dục","Environment":"Môi trường","Technology":"Công nghệ","Health":"Sức khỏe","Society":"Xã hội","Work":"Công việc","Culture":"Văn hóa","Tourism":"Du lịch","Transport":"Giao thông","Science":"Khoa học","Food":"Thực phẩm & Nông nghiệp","Media":"Truyền thông","Government":"Chính phủ & Chính sách","Housing":"Nhà ở & Đô thị","Globalisation":"Toàn cầu hóa","Law":"Pháp luật","Family":"Gia đình","Architecture":"Kiến trúc"};
   function topicLabel(topic) { return topicNames[topic] || topic; }
+  const topicKeys = Object.keys(topicNames);
 
   function bandLabel(band) {
     if (band <= 5) return "Band 4–5";
@@ -142,7 +143,7 @@
   function renderWordDetail(word) {
     const isSaved = state.saved.includes(word.id);
     $("#word-detail").innerHTML = `
-      <div class="detail-top"><div><h2 class="detail-word">${escapeHTML(word.word)}</h2><div class="detail-phonetic">${escapeHTML(word.phonetic)} · ${escapeHTML(word.pos)} · ${bandLabel(word.band)}</div></div>
+      <div class="detail-top"><div><h2 class="detail-word">${escapeHTML(word.word)}</h2><div class="detail-phonetic">${escapeHTML(word.phonetic || "Nhấn nút nghe để luyện phát âm")} · ${escapeHTML(word.pos)} · ${bandLabel(word.band)}</div></div>
       <div class="detail-actions"><button class="small-action" data-speak="${escapeHTML(word.word)}" aria-label="Listen pronunciation">♫</button><button class="small-action" data-save-word="${word.id}">${isSaved ? "♥ Saved" : "♡ Save"}</button></div></div>
       <img class="detail-image" src="${word.image}" alt="Visual context for ${escapeHTML(word.word)}" loading="lazy">
       <div class="detail-label">GIẢI NGHĨA BẰNG TIẾNG ANH</div><div class="detail-meaning">${escapeHTML(word.meaning)}</div>
@@ -164,6 +165,7 @@
     if (view === "dictionary") renderDictionary();
     if (view === "saved") renderSaved();
     if (view === "progress") renderStats();
+    if (view === "speaking") renderSpeakingSetup();
     window.location.hash = view;
   }
 
@@ -509,6 +511,79 @@
     draw();
   }
 
+
+  const speakingBank = {
+    Education:{p1:["What subject do you enjoy studying most?","Do you prefer studying alone or with other people?","How do you usually prepare for an important test?"],p2:"Describe a skill you learned that has been useful to you.",p3:["Should schools focus more on practical skills or academic knowledge?","How has technology changed the way students learn?","Is lifelong learning important?"],outline:["Direct answer","Give one main reason","Add a personal example","Explain the result"],vocab:["academic performance","lifelong learning","practical skills","learning environment"]},
+    Environment:{p1:["Do you enjoy spending time in nature?","What environmental problem concerns you most?","Do you recycle things at home?"],p2:"Describe an environmental problem in your area and explain what could be done.",p3:["Who should take greater responsibility for protecting the environment?","Can individuals make a difference to climate change?","Should environmental education be compulsory?"],outline:["Identify the issue","Explain two causes","Describe the effects","Suggest realistic solutions"],vocab:["carbon emissions","renewable energy","biodiversity","sustainable lifestyle"]},
+    Technology:{p1:["What technology do you use every day?","Do you prefer reading on paper or on a screen?","Has technology made your life easier?"],p2:"Describe a piece of technology that has changed the way you do something.",p3:["Do the benefits of artificial intelligence outweigh its drawbacks?","How can people protect their privacy online?","Will technology replace some jobs?"],outline:["Name the technology","Explain how you use it","Give a specific example","Evaluate benefits and limits"],vocab:["digital literacy","artificial intelligence","data privacy","technological innovation"]},
+    Health:{p1:["What do you do to stay healthy?","Do you prefer indoor or outdoor exercise?","How important is sleep to you?"],p2:"Describe a healthy habit you would recommend to other people.",p3:["Should governments spend more on preventing illness?","How can schools encourage healthy lifestyles?","Do people have a good work-life balance?"],outline:["Introduce the habit","Explain how to build it","Give an example","Describe long-term benefits"],vocab:["balanced diet","mental wellbeing","preventive healthcare","sedentary lifestyle"]},
+    Society:{p1:["What makes a community a good place to live?","Do you take part in community activities?","Do you enjoy spending time with neighbours?"],p2:"Describe a person who has made a positive contribution to your community.",p3:["Why is social inequality difficult to address?","How can cities become more inclusive?","Should young people help their communities?"],outline:["Introduce the person or issue","Describe actions or background","Explain who benefits","Give your evaluation"],vocab:["social inequality","community support","public services","social cohesion"]},
+    Work:{p1:["What kind of job would you like in the future?","Do you prefer working in a team?","What makes a good workplace?"],p2:"Describe a job you think would be interesting.",p3:["Is job satisfaction more important than salary?","How might automation change the workplace?","Should employers offer flexible working?"],outline:["State the job or opinion","Describe responsibilities","Mention skills and challenges","Explain why it appeals to you"],vocab:["career prospects","job satisfaction","transferable skills","work-life balance"]},
+    Culture:{p1:["What kind of music is popular where you live?","Do you enjoy visiting museums?","Is it important to preserve traditions?"],p2:"Describe a traditional celebration in your country.",p3:["Can traditional culture survive in a globalised world?","Should governments fund cultural events?","How does culture influence identity?"],outline:["Name the tradition","Describe activities and symbols","Explain its meaning","Connect it with identity"],vocab:["cultural heritage","national identity","traditional customs","cultural diversity"]},
+    Tourism:{p1:["Do you enjoy travelling?","What places do tourists visit in your country?","Do you prefer travelling with family or friends?"],p2:"Describe a place you would recommend to a visitor.",p3:["How can tourism benefit local communities?","What problems can overcrowding cause?","Should destinations limit visitor numbers?"],outline:["Introduce the place","Describe attractions","Give a personal reason","Mention responsible tourism"],vocab:["tourist destination","local economy","cultural experience","overcrowding"]},
+    Transport:{p1:["How do you travel around your city?","Is public transport convenient?","Would you like to cycle more often?"],p2:"Describe a journey that was particularly memorable.",p3:["How can cities reduce traffic congestion?","Should public transport be cheaper?","Will electric vehicles solve transport problems?"],outline:["Set the scene","Describe the route","Explain what happened","Reflect on the experience"],vocab:["traffic congestion","public transport","commuting time","pedestrian-friendly"]},
+    Science:{p1:["Were you interested in science at school?","Do you watch science programmes?","Which scientific subject interests you?"],p2:"Describe a scientific discovery or invention you find interesting.",p3:["Should governments invest more in research?","How can science education become engaging?","Should scientific progress always be encouraged?"],outline:["Introduce the discovery","Explain it simply","Describe its impact","Consider limitations"],vocab:["scientific evidence","research findings","major breakthrough","medical research"]},
+    Food:{p1:["What food do you enjoy eating?","Do you ever cook for yourself?","Has your diet changed over time?"],p2:"Describe a meal you enjoyed with other people.",p3:["How can schools promote healthy eating?","Should people buy more local food?","What challenges do farmers face?"],outline:["Describe the meal","Mention ingredients","Explain the social context","Say why it was memorable"],vocab:["nutritious food","balanced diet","local produce","food security"]},
+    Media:{p1:["How often do you follow the news?","Do you prefer social or traditional media?","What videos do you watch online?"],p2:"Describe a piece of news you remember.",p3:["How can people identify misinformation?","Should social media platforms moderate content?","Does online media influence public opinion?"],outline:["Summarise the story","Explain where you found it","Describe its impact","Evaluate the source"],vocab:["media coverage","reliable source","misinformation","public opinion"]},
+    Government:{p1:["What public service do you use most?","Do you follow local news?","What would you improve nearby?"],p2:"Describe a public facility that is important to your community.",p3:["How should governments decide spending priorities?","Why is accountability important?","Can local communities influence policy?"],outline:["Identify the service","Explain who uses it","Describe strengths and weaknesses","Suggest an improvement"],vocab:["public policy","government funding","social welfare","accountability"]},
+    Housing:{p1:["What do you like about your home?","Would you prefer a house or an apartment?","Is your neighbourhood family-friendly?"],p2:"Describe a home you would like to live in.",p3:["Why is affordable housing a challenge?","Should cities build more high-rise apartments?","How can urban planning improve life?"],outline:["Describe location and layout","Mention facilities","Explain comfort","Link design to lifestyle"],vocab:["affordable housing","residential area","urban planning","living standards"]},
+    Globalisation:{p1:["Do you enjoy learning about other countries?","Have you tried food from another culture?","Is English important?"],p2:"Describe something from another country that has become popular where you live.",p3:["Does globalisation threaten local traditions?","How does international trade affect consumers?","Can globalisation reduce differences?"],outline:["Introduce the example","Explain how it arrived","Describe local reactions","Discuss benefits and drawbacks"],vocab:["international trade","cultural exchange","global market","multinational company"]},
+    Law:{p1:["Do people follow traffic rules in your area?","Should students learn basic laws?","What rules are important at school?"],p2:"Describe a rule that is important in your school or community.",p3:["Why do some people break rules?","How can governments improve road safety?","Can education help prevent crime?"],outline:["State the rule","Explain its purpose","Give an example","Evaluate its effectiveness"],vocab:["law enforcement","legal rights","public safety","follow regulations"]},
+    Family:{p1:["Who do you spend the most time with?","Do family members share household tasks?","What activities do you enjoy together?"],p2:"Describe a family member who has influenced you.",p3:["How have family roles changed?","Should children learn practical skills at home?","What strengthens relationships between generations?"],outline:["Introduce the person","Describe their qualities","Give an example","Explain their influence"],vocab:["family bond","supportive upbringing","shared responsibility","generation gap"]},
+    Architecture:{p1:["Do you prefer modern or traditional buildings?","Are there famous buildings nearby?","Do you notice public-space design?"],p2:"Describe an interesting building you have visited.",p3:["Should historic buildings be protected?","How can architecture make cities sustainable?","Do modern buildings improve people's lives?"],outline:["Identify the building","Describe design and materials","Explain its purpose","Give your opinion"],vocab:["architectural design","historic landmark","urban development","sustainable building"]}
+  };
+  let speakingActive=false, speakingIndex=0, speakingAnswers=[], speakingQuestions=[], speakingPart="1", speakingRecognition=null;
+  function renderSpeakingSetup(){const select=$("#speaking-topic");if(!select.options.length)select.innerHTML=topicKeys.map(key=>"<option value='"+key+"'>"+escapeHTML(topicLabel(key))+"</option>").join("");}
+  function outlineForSpeaking(){
+    const bank=speakingBank[$("#speaking-topic").value]||speakingBank.Education;
+    const steps=speakingPart==="1"?bank.outline.slice(0,3):speakingPart==="2"?bank.outline:["Give a clear position","Explain the main reason","Support it with an example","Consider another perspective"];
+    return '<div class="outline-card"><span>GỢI Ý DÀN Ý · '+escapeHTML(topicLabel($("#speaking-topic").value))+'</span><ol>'+steps.map(x=>"<li>"+escapeHTML(x)+"</li>").join("")+'</ol><div class="outline-vocab"><b>Useful vocabulary</b><p>'+bank.vocab.map(x=>"<em>"+escapeHTML(x)+"</em>").join(" · ")+'</p></div></div>';
+  }
+  function startSpeaking(){
+    speakingPart=$("#speaking-part").value;speakingIndex=0;speakingAnswers=[];speakingActive=true;
+    const bank=speakingBank[$("#speaking-topic").value]||speakingBank.Education;
+    speakingQuestions=speakingPart==="mix"?[...bank.p1.slice(0,2),bank.p2,...bank.p3.slice(0,2)]:speakingPart==="2"?[bank.p2]:speakingPart==="3"?[...bank.p3]:[...bank.p1];
+    $("#speaking-conversation").innerHTML="";$("#coach-status").textContent="Đang luyện tập · "+topicLabel($("#speaking-topic").value);askSpeakingQuestion();
+  }
+  function askSpeakingQuestion(){
+    if(speakingIndex>=speakingQuestions.length)return finishSpeaking();
+    const part=speakingPart==="mix"?(speakingIndex<2?"PART 1":speakingIndex===2?"PART 2":"PART 3"):"PART "+speakingPart;
+    $("#speaking-conversation").insertAdjacentHTML("beforeend",'<div class="coach-bubble"><strong>Voca · '+part+' · Question '+(speakingIndex+1)+'/'+speakingQuestions.length+'</strong><p>'+escapeHTML(speakingQuestions[speakingIndex])+'</p></div>'+outlineForSpeaking());
+    $("#speaking-answer").value="";$("#speaking-word-count").textContent="0 words";$("#speaking-send").disabled=true;$("#speaking-conversation").scrollTop=$("#speaking-conversation").scrollHeight;
+  }
+  function analyseSpeakingAnswer(text){
+    const count=text.trim().split(/\s+/).filter(Boolean).length,lower=text.toLowerCase(),bank=speakingBank[$("#speaking-topic").value]||speakingBank.Education;
+    const linkers=["because","however","although","for example","therefore","in addition","on the other hand","as a result"].filter(x=>lower.includes(x));
+    const topicWords=bank.vocab.filter(x=>lower.includes(x.toLowerCase()));
+    const complex=[" although "," because "," which "," that "," while "," if "].filter(x=>lower.includes(x)).length;
+    return {count,linkers,topicWords,fluency:count>=55?7:count>=30?6:count>=15?5:4,lexical:topicWords.length>=2?7:topicWords.length?6:5,grammar:complex>=2?7:complex?6:5};
+  }
+  async function submitSpeakingAnswer(){
+    const answer=$("#speaking-answer").value.trim();if(!answer||!speakingActive)return;
+    speakingAnswers.push(answer);$("#speaking-conversation").insertAdjacentHTML("beforeend",'<div class="student-bubble"><strong>You</strong><p>'+escapeHTML(answer)+'</p></div>');
+    $("#speaking-answer").value="";$("#speaking-send").disabled=true;$("#speaking-word-count").textContent="0 words";
+    const score=analyseSpeakingAnswer(answer);let reply=score.count<25?"Try extending your answer with one clear reason and a specific example.":"Good start. Add a more specific example or explain the result.";let aiConnected=false;
+    if(window.VOCA_AI_ENDPOINT){
+      try{
+        const response=await fetch(window.VOCA_AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({task:"ielts-speaking-coach",topic:$("#speaking-topic").value,part:speakingPart,question:speakingQuestions[speakingIndex],answer,history:speakingAnswers.slice(-4),targetBand:$("#speaking-band").value})});
+        if(!response.ok)throw new Error("AI endpoint unavailable");const payload=await response.json();if(payload.reply)reply=payload.reply;
+        if(payload.feedback)$("#speaking-feedback").innerHTML='<div class="card-heading"><div><span class="eyebrow muted">AI COACH FEEDBACK</span><h3>Nhận xét câu trả lời</h3></div><span class="pill pill-mint">AI connected</span></div><p>'+escapeHTML(payload.feedback)+'</p>';aiConnected=true;
+      }catch(error){reply="AI server hiện chưa phản hồi. Bạn vẫn có thể luyện tiếp với câu hỏi và dàn ý có sẵn.";}
+    }
+    if(!aiConnected)$("#speaking-feedback").innerHTML='<div class="card-heading"><div><span class="eyebrow muted">PHẢN HỒI TỰ ĐỘNG CƠ BẢN</span><h3>Gợi ý cải thiện câu trả lời</h3></div><span class="pill pill-purple">Practice mode</span></div><div class="score-grid"><div><b>'+score.fluency+'</b><small>Độ dài / mạch ý*</small></div><div><b>'+score.lexical+'</b><small>Từ vựng chủ đề*</small></div><div><b>'+score.grammar+'</b><small>Dấu hiệu cấu trúc*</small></div><div><b>—</b><small>Phát âm</small></div></div><p>'+(score.count<25?"Hãy thêm lý do và ví dụ.":"Câu trả lời có độ dài tương đối tốt; hãy dùng ví dụ cụ thể và tránh lặp ý.")+' '+(score.linkers.length?"Từ nối đã dùng: "+score.linkers.join(", ")+".":"Có thể thêm however, for example hoặc as a result.")+' '+(score.topicWords.length?"Từ vựng chủ đề: "+score.topicWords.join(", ")+".":"Thử dùng cụm từ gợi ý bên trên.")+'</p><small>*Phân tích văn bản chỉ mang tính luyện tập, không phải điểm IELTS chính thức.</small>';
+    $("#speaking-conversation").insertAdjacentHTML("beforeend",'<div class="coach-bubble"><strong>Voca</strong><p>'+escapeHTML(reply)+'</p></div>');$("#speaking-conversation").scrollTop=$("#speaking-conversation").scrollHeight;
+    speakingIndex++;if(speakingIndex<speakingQuestions.length)askSpeakingQuestion();else finishSpeaking();
+  }
+  function finishSpeaking(){speakingActive=false;$("#coach-status").textContent="Buổi luyện tập đã hoàn thành";$("#speaking-conversation").insertAdjacentHTML("beforeend",'<div class="coach-bubble"><strong>Voca</strong><p>Practice complete! Hãy xem lại ghi chú và thử trả lời lại tự nhiên hơn nhé.</p></div>');state.sessions++;persist();renderStats();}
+  function toggleSpeakingMic(){
+    const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Recognition){showToast("Trình duyệt chưa hỗ trợ nhận diện giọng nói; bạn có thể nhập câu trả lời.");return;}
+    if(speakingRecognition){speakingRecognition.stop();speakingRecognition=null;$("#speaking-mic").classList.remove("recording");return;}
+    speakingRecognition=new Recognition();speakingRecognition.lang="en-US";speakingRecognition.interimResults=true;speakingRecognition.continuous=false;
+    speakingRecognition.onresult=event=>{let transcript="";for(let i=0;i<event.results.length;i++)transcript+=event.results[i][0].transcript;$("#speaking-answer").value=transcript;$("#speaking-answer").dispatchEvent(new Event("input"));};
+    speakingRecognition.onerror=()=>{showToast("Không nhận được giọng nói. Bạn có thể nhập câu trả lời.");$("#speaking-mic").classList.remove("recording");speakingRecognition=null;};
+    speakingRecognition.onend=()=>{$("#speaking-mic").classList.remove("recording");speakingRecognition=null;};speakingRecognition.start();$("#speaking-mic").classList.add("recording");
+  }
+
   function initEvents() {
     document.addEventListener("click", event => {
       const nav = event.target.closest("[data-view]");
@@ -543,6 +618,8 @@
       }
     });
 
+    ["speaking-start","speaking-send","speaking-mic"].forEach(id => $("#"+id).addEventListener("click", id === "speaking-start" ? startSpeaking : id === "speaking-send" ? submitSpeakingAnswer : toggleSpeakingMic));
+    $("#speaking-answer").addEventListener("input", () => { const count = $("#speaking-answer").value.trim().split(/\s+/).filter(Boolean).length; $("#speaking-word-count").textContent = count + " words"; $("#speaking-send").disabled = !$("#speaking-answer").value.trim() || !speakingActive; });
     ["dictionary-search", "band-filter", "topic-filter"].forEach(id => {
       const element = $("#" + id);
       element.addEventListener(id === "dictionary-search" ? "input" : "change", renderDictionary);
@@ -567,7 +644,7 @@
     });
     window.addEventListener("hashchange", () => {
       const view = window.location.hash.slice(1);
-      if (["home", "dictionary", "practice", "games", "saved", "progress"].includes(view)) navigate(view);
+      if (["home", "dictionary", "practice", "games", "speaking", "saved", "progress"].includes(view)) navigate(view);
     });
   }
 
