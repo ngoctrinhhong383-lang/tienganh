@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10142b">
+  <meta name="description" content="IELTS Voc Lab — học từ vựng IELTS theo band, chủ đề và trò chơi tương tác.">
+  <title>IELTS VOCAB LAB — Learn smarter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="IELTS Vocab Lab home">
+        <span class="brand-mark"><i class="fa-symbol">V</i></span>
+        <span><strong>VOCAB<span class="brand-accent">LAB</span></strong><small>IELTS LEARNING STUDIO</small></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#home" data-view="home"><span>⌂</span> Tổng quan</a>
+        <a class="nav-link" href="#dictionary" data-view="dictionary"><span>▤</span> Từ điển</a>
+        <a class="nav-link" href="#practice" data-view="practice"><span>✦</span> Luyện tập</a>
+        <a class="nav-link" href="#games" data-view="games"><span>◈</span> Trò chơi <b class="nav-count">7</b></a>
+        <a class="nav-link" href="#saved" data-view="saved"><span>♡</span> Từ đã lưu</a>
+        <a class="nav-link" href="#progress" data-view="progress"><span>▥</span> Tiến độ</a>
+      </nav>
+      <div class="sidebar-label topic-label">STUDY BY TOPIC</div>
+      <nav class="topic-nav">
+        <a href="#dictionary" data-topic="Education"><span class="topic-dot lilac"></span> Education</a>
+        <a href="#dictionary" data-topic="Environment"><span class="topic-dot mint"></span> Environment</a>
+        <a href="#dictionary" data-topic="Technology"><span class="topic-dot blue"></span> Technology</a>
+        <a href="#dictionary" data-topic="Health"><span class="topic-dot coral"></span> Health</a>
+        <a href="#dictionary" data-topic="Society"><span class="topic-dot yellow"></span> Society</a>
+        <a href="#dictionary" data-topic="Work"><span class="topic-dot pink"></span> Work & Career</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="streak-card">
+          <div class="streak-icon">🔥</div>
+          <div><strong id="streak-count">0 day streak</strong><small>Keep your momentum!</small></div>
+        </div>
+        <div class="profile-mini"><div class="avatar">N</div><div><strong>My learning space</strong><small>Free learner account</small></div><span>•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-actions">
+          <div class="date-chip"><span>◷</span> <span id="today-label">Your study space</span></div>
+          <button class="icon-button" id="theme-toggle" aria-label="Toggle theme">☼</button>
+          <div class="avatar top-avatar">N</div>
+        </div>
+      </header>
+
+      <section class="view active-view" id="view-home">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR IELTS JOURNEY STARTS HERE</div>
+            <h1>Words open<br><span>new worlds.</span></h1>
+            <p>Build a powerful vocabulary, one meaningful word at a time. Your next band score begins with today's practice.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-go="practice">Start learning <span>↗</span></button>
+              <button class="btn btn-ghost" data-go="dictionary">Explore dictionary</button>
+            </div>
+            <div class="hero-social-proof"><div class="mini-avatars"><i>A</i><i>M</i><i>L</i></div><span>Small steps. Big progress.</span></div>
+          </div>
+          <div class="hero-art">
+            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+            <div class="floating-word word-one">FLUENCY</div>
+            <div class="floating-word word-two">INSIGHT</div>
+            <div class="book-illustration"><div class="book-page"><span>VOCABULARY</span><strong>Make<br>it <em>stick.</em></strong><small>LEARN · CONNECT · GROW</small></div><div class="book-spine"></div></div>
+            <div class="sparkle sparkle-one">✦</div><div class="sparkle sparkle-two">✧</div><div class="sparkle sparkle-three">✦</div>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow muted">YOUR OVERVIEW</div><h2>Learning snapshot</h2></div><span class="subtle-note">Your progress is saved on this device</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Words learned</span><span class="stat-icon purple">✧</span></div><strong id="stat-learned">0</strong><small><span class="positive">+ Keep going</span> words in your collection</small><div class="stat-line"><i style="width:28%"></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Study streak</span><span class="stat-icon orange">🔥</span></div><strong id="stat-streak">0 <small>days</small></strong><small>Consistency beats intensity</small><div class="stat-line orange-line"><i style="width:18%"></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Saved vocabulary</span><span class="stat-icon pink">♡</span></div><strong id="stat-saved">0</strong><small>Words to revisit later</small><div class="stat-line pink-line"><i style="width:12%"></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Practice sessions</span><span class="stat-icon mint">◈</span></div><strong id="stat-sessions">0</strong><small>Every session counts</small><div class="stat-line mint-line"><i style="width:42%"></i></div></article>
+        </div>
+
+        <div class="home-columns">
+          <section class="content-card daily-card">
+            <div class="card-heading"><div><span class="eyebrow muted">A LITTLE EVERY DAY</span><h3>Word of the day</h3></div><span class="pill pill-purple">Editor's pick</span></div>
+            <div id="word-of-day" class="word-of-day"></div>
+          </section>
+          <section class="content-card goal-card">
+            <div class="card-heading"><div><span class="eyebrow muted">DAILY ROUTINE</span><h3>Your daily goal</h3></div><span class="goal-emoji">✦</span></div>
+            <div class="goal-progress"><div class="goal-ring" id="goal-ring"><div><strong id="goal-percent">0%</strong><small>completed</small></div></div><div><strong id="goal-count">0 / 10 words</strong><small>Learn ten new words today</small></div></div>
+            <button class="btn btn-soft full-btn" data-go="practice">Continue today's goal <span>→</span></button>
+          </section>
+        </div>
+
+        <section class="content-card continue-card">
+          <div class="card-heading"><div><span class="eyebrow muted">PICK UP WHERE YOU LEFT OFF</span><h3>Choose your next step</h3></div><a href="#games" data-go="games" class="text-link">See all games ↗</a></div>
+          <div class="quick-actions">
+            <button class="quick-action" data-game="flashcards"><span class="quick-icon qi-purple">▣</span><strong>Flashcards</strong><small>Review with spaced repetition</small><span class="quick-arrow">↗</span></button>
+            <button class="quick-action" data-game="matching"><span class="quick-icon qi-mint">⌘</span><strong>Word matching</strong><small>Connect words and meanings</small><span class="quick-arrow">↗</span></button>
+            <button class="quick-action" data-game="listening"><span class="quick-icon qi-orange">♫</span><strong>Listening lab</strong><small>Train your listening ear</small><span class="quick-arrow">↗</span></button>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="view-dictionary">
+        <div class="page-intro"><div class="eyebrow muted">BUILD YOUR WORD POWER</div><h1>Explore the <span>dictionary.</span></h1><p>Search useful IELTS vocabulary, discover meanings and learn words in context.</p></div>
+        <div class="dictionary-toolbar"><label class="search-box"><span>⌕</span><input id="dictionary-search" type="search" placeholder="Search a word, meaning or topic..." autocomplete="off"><kbd>⌘ K</kbd></label><select id="band-filter" aria-label="Filter by band"><option value="all">All levels</option><option value="4">Band 4–5</option><option value="6">Band 6–6.5</option><option value="7">Band 7–7.5</option><option value="8">Band 8–9</option></select><select id="topic-filter" aria-label="Filter by topic"><option value="all">All topics</option><option>Education</option><option>Environment</option><option>Technology</option><option>Health</option><option>Society</option><option>Work</option></select></div>
+        <div class="dictionary-layout"><div class="word-list-panel"><div class="list-toolbar"><strong>Vocabulary collection</strong><span id="result-count">0 words</span></div><div id="word-list" class="word-list"></div></div><aside class="word-detail-panel" id="word-detail"><div class="empty-detail"><div class="empty-icon">✧</div><h3>Choose a word to explore</h3><p>Meanings, pronunciation, examples and useful links will appear here.</p></div></aside></div>
+      </section>
+
+      <section class="view" id="view-practice">
+        <div class="page-intro"><div class="eyebrow muted">MAKE EVERY WORD COUNT</div><h1>Practice with <span>purpose.</span></h1><p>Choose a level and a topic. Learn actively, then test what you remember.</p></div>
+        <div class="practice-controls"><label>YOUR TARGET BAND<select id="practice-band"><option value="all">All bands</option><option value="4">Band 4–5</option><option value="6">Band 6–6.5</option><option value="7">Band 7–7.5</option><option value="8">Band 8–9</option></select></label><label>TOPIC<select id="practice-topic"><option value="all">Mixed topics</option><option>Education</option><option>Environment</option><option>Technology</option><option>Health</option><option>Society</option><option>Work</option></select></label><button class="btn btn-primary" id="start-practice">Create my session ↗</button></div>
+        <div id="practice-stage" class="practice-stage"><div class="practice-welcome"><div class="practice-graphic">✦</div><h2>Ready to grow your vocabulary?</h2><p>Your personalised practice session is one click away.</p><button class="btn btn-primary" id="start-practice-alt">Let's begin <span>→</span></button></div></div>
+      </section>
+
+      <section class="view" id="view-games">
+        <div class="page-intro"><div class="eyebrow muted">LEARN THROUGH PLAY</div><h1>Make learning <span>playful.</span></h1><p>Seven different ways to turn new vocabulary into long-term memory.</p></div>
+        <div class="games-grid" id="games-grid"></div>
+        <div class="game-stage-wrap" id="game-stage-wrap"><div id="game-stage"></div></div>
+      </section>
+
+      <section class="view" id="view-saved">
+        <div class="page-intro"><div class="eyebrow muted">YOUR PERSONAL COLLECTION</div><h1>Words worth <span>keeping.</span></h1><p>Save useful vocabulary and return to it whenever you need a refresher.</p></div>
+        <div id="saved-list" class="saved-grid"></div>
+      </section>
+
+      <section class="view" id="view-progress">
+        <div class="page-intro"><div class="eyebrow muted">EVERY STEP MATTERS</div><h1>Your learning <span>journey.</span></h1><p>See your vocabulary grow and celebrate the consistency you build.</p></div>
+        <div class="progress-grid"><article class="content-card progress-big"><span class="eyebrow muted">TOTAL WORDS MASTERED</span><strong id="progress-learned">0</strong><p>Keep showing up. Your future self will thank you.</p></article><article class="content-card progress-big"><span class="eyebrow muted">PRACTICE SESSIONS</span><strong id="progress-sessions">0</strong><p>Small practice sessions add up over time.</p></article><article class="content-card progress-chart"><div class="card-heading"><h3>Learning activity</h3><span class="pill pill-mint">This week</span></div><div id="activity-bars" class="activity-bars"></div></article><article class="content-card progress-tips"><div class="card-heading"><h3>Study smarter</h3><span>✦</span></div><ul><li>Review new words after one day, then one week.</li><li>Write your own example sentence for every new word.</li><li>Practise pronunciation before using a word in speaking.</li><li>Group vocabulary by topic to build stronger connections.</li></ul></article></div>
+      </section>
+
+      <footer class="footer"><span>© 2026 IELTS VOCAB LAB</span><span>Learn with curiosity. Grow with confidence.</span><a href="https://dictionary.cambridge.org/" target="_blank" rel="noopener">Cambridge Dictionary ↗</a></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modal-backdrop"><div class="modal-card" id="modal-card" role="dialog" aria-modal="true"></div></div>
+</body>
+</html>
