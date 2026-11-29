@@ -1,3 +1,5 @@
+/* Ensure HTML hidden state wins over component display rules. */
+[hidden]{display:none!important}
 :root {
   --bg:#f5f6fc; --surface:#ffffff; --surface-2:#f8f8fd; --ink:#20233d; --muted:#8589a5;
   --line:#ececf5; --purple:#7966e9; --purple-dark:#5d4bd0; --lavender:#eeeaff;
