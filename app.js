@@ -595,14 +595,14 @@
   }
 
 
-  function currentLessons(){return (window.IELTS_LESSONS||{})[rlType]||[];}
+  function currentLessons(){return (window.IELTS_LESSONS||{})[rlMockMode?rlMockKind:rlType]||[];}
   function renderLessonLibrary(){
-    const lessons=currentLessons();$("#rl-library-title").textContent=rlType==="reading"?"Reading mock tests":"Listening mock tests";$("#rl-count").textContent=lessons.length+" đề đầy đủ";
+    const lessons=currentLessons();$("#rl-library-title").textContent=rlMockKind==="reading"?"Reading mock tests":"Listening mock tests";$("#rl-count").textContent=lessons.length+" đề đầy đủ";
     $("#rl-lesson-list").innerHTML=lessons.map((l,i)=>'<button class="rl-lesson-item '+(l.id===rlCurrentId?"active":"")+'" data-lesson-id="'+l.id+'"><strong>'+String(i+1).padStart(2,"0")+". "+escapeHTML(l.title)+'</strong><small>'+escapeHTML(l.level)+" · "+escapeHTML(l.topic)+" · "+l.questions.length+" câu"+'</small></button>').join("");
     const lesson=lessons.find(x=>x.id===rlCurrentId)||lessons[0];if(lesson){rlCurrentId=lesson.id;renderLesson(lesson);}
   }
   function renderLesson(l){
-    const listen=rlType==="listening";
+    const listen=rlMockKind==="listening";
     const label=listen?"LISTENING":"READING";
     const passage=listen
       ? '<p class="rl-note">Audio sử dụng giọng đọc tiếng Anh của trình duyệt. Đây là bản đọc tự động, không phải file thu âm IELTS chính thức.</p><div class="rl-audio-tools"><button data-lesson-play>▶ Nghe toàn bộ bài</button><button data-lesson-stop>■ Dừng</button></div>'
@@ -615,12 +615,13 @@
     $("#rl-result").innerHTML='<div class="rl-result"><strong>Điểm: '+score+'/'+l.questions.length+'</strong><br>Đã trả lời '+answered+'/'+l.questions.length+' câu.</div>';
   }
 
-  let rlType="reading",rlCurrentId=null,rlTaskType=null;
+  let rlType="reading",rlCurrentId=null,rlTaskType=null,rlMockMode=false,rlMockKind="reading";
   function currentLessons(){return (window.IELTS_LESSONS||{})[rlType]||[];}
   function currentTaskTypes(){return ((window.IELTS_TASK_TYPES||{})[rlType]||[]);}
   function renderTaskTypeLibrary(){
     const grid=$("#rl-type-grid"), intro=$("#rl-type-intro"), workspace=$("#rl-type-workspace"), mock=$("#rl-mock-area");
-    if(rlType==="mock"){grid.hidden=true;intro.hidden=true;workspace.hidden=true;mock.hidden=false;renderLessonLibrary();return;}
+    $(".rl-tab").forEach(x=>x.classList.toggle("active",x.dataset.lessonType===(rlMockMode?"mock":rlType)));
+    if(rlMockMode){grid.hidden=true;intro.hidden=true;workspace.hidden=true;mock.hidden=false;renderLessonLibrary();return;}
     mock.hidden=true;grid.hidden=false;intro.hidden=false;workspace.hidden=!rlTaskType;
     const types=currentTaskTypes();
     $("#rl-type-grid").innerHTML=types.map((t,i)=>'<button class="rl-type-card '+(rlTaskType===t.id?'active':'')+'" data-task-type="'+t.id+'"><span class="rl-type-number">'+String(i+1).padStart(2,"0")+'</span><strong>'+escapeHTML(t.name)+'</strong><small>'+escapeHTML(t.desc)+'</small><span class="rl-type-arrow">Luyện dạng này ↗</span></button>').join("");
@@ -678,7 +679,7 @@
         }
         return;
       }
-      const tab=event.target.closest("[data-lesson-type]");if(tab){rlType=tab.dataset.lessonType;rlCurrentId=null;rlTaskType=null;$("[data-lesson-type]").forEach(x=>x.classList.toggle("active",x===tab));renderTaskTypeLibrary();return;}
+      const tab=event.target.closest("[data-lesson-type]");if(tab){if(tab.dataset.lessonType==="mock"){rlMockMode=true;rlMockKind=rlType;}else{rlMockMode=false;rlType=tab.dataset.lessonType;}rlCurrentId=null;rlTaskType=null;$("[data-lesson-type]").forEach(x=>x.classList.toggle("active",x===tab));renderTaskTypeLibrary();return;}
       const typeCard=event.target.closest("[data-task-type]");if(typeCard){rlTaskType=typeCard.dataset.taskType;renderTaskTypeLibrary();$("#rl-type-workspace").scrollIntoView({behavior:"smooth",block:"start"});return;}
       if(event.target.closest("[data-type-back]")){rlTaskType=null;$("#rl-type-workspace").hidden=true;renderTaskTypeLibrary();return;}
       if(event.target.closest("[data-type-check]")){checkTypeDrill();return;}
