@@ -374,3 +374,11 @@ select{background:#fff;border:1px solid var(--line);border-radius:10px;padding:0
 .rl-drill-questions{margin:12px 0}.rl-drill-questions .rl-question{padding:16px 0}
 .dark-mode .rl-type-card{background:#29263a}.dark-mode .rl-text-answer{background:#29263a}
 @media(max-width:850px){.rl-type-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.rl-type-grid{grid-template-columns:1fr}.rl-type-card{min-height:unset}.rl-type-workspace{padding:14px}}
+
+
+/* Full-length task-type paper library */
+.rl-full-test-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:18px 0 26px}
+.rl-full-passage{margin:22px 0}
+.rl-full-passage h3{margin:0 0 10px}
+.rl-full-passage .rl-passage{max-height:none;line-height:1.85}
+.rl-full-test-list .rl-lesson-item{width:100%;text-align:left}
