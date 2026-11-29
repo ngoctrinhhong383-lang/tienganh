@@ -163,7 +163,7 @@
     $("#breadcrumb-current").textContent = view.charAt(0).toUpperCase() + view.slice(1);
     $("#sidebar").classList.remove("open");
     if (view === "dictionary") renderDictionary();
-    if (view === "reading-listening") renderLessonLibrary();
+    if (view === "reading-listening") renderTaskTypeLibrary();
     if (view === "saved") renderSaved();
     if (view === "progress") renderStats();
     if (view === "speaking") renderSpeakingSetup();
@@ -616,6 +616,50 @@
     $("#rl-result").innerHTML='<div class="rl-result"><strong>Điểm: '+score+'/'+l.questions.length+'</strong><br>Đã trả lời '+answered+'/'+l.questions.length+' câu.</div>';
   }
 
+  let rlType="reading",rlCurrentId=null,rlTaskType=null;
+  function currentLessons(){return (window.IELTS_LESSONS||{})[rlType]||[];}
+  function currentTaskTypes(){return ((window.IELTS_TASK_TYPES||{})[rlType]||[]);}
+  function renderTaskTypeLibrary(){
+    const grid=$("#rl-type-grid"), intro=$("#rl-type-intro"), workspace=$("#rl-type-workspace"), mock=$("#rl-mock-area");
+    if(rlType==="mock"){grid.hidden=true;intro.hidden=true;workspace.hidden=true;mock.hidden=false;renderLessonLibrary();return;}
+    mock.hidden=true;grid.hidden=false;intro.hidden=false;workspace.hidden=!rlTaskType;
+    const types=currentTaskTypes();
+    $("#rl-type-grid").innerHTML=types.map((t,i)=>'<button class="rl-type-card '+(rlTaskType===t.id?'active':'')+'" data-task-type="'+t.id+'"><span class="rl-type-number">'+String(i+1).padStart(2,"0")+'</span><strong>'+escapeHTML(t.name)+'</strong><small>'+escapeHTML(t.desc)+'</small><span class="rl-type-arrow">Luyện dạng này ↗</span></button>').join("");
+    if(rlTaskType){const t=types.find(x=>x.id===rlTaskType);if(t)renderTypeDrill(t);}
+  }
+  function renderTypeDrill(t){
+    const isListen=rlType==="listening";
+    const source=isListen?t.audio:t.passage;
+    const media=isListen?'<p class="rl-note">Nghe bằng giọng đọc tự động của trình duyệt; có thể nghe lại.</p><div class="rl-audio-tools"><button data-type-play>▶ Nghe bài</button><button data-type-stop>■ Dừng</button></div>':'<div class="rl-passage">'+escapeHTML(source)+'</div>';
+    const questions=t.items.map((q,i)=>'<div class="rl-question"><strong>'+(i+1)+'. '+escapeHTML(q.q)+'</strong>'+(q.options?'<div class="rl-options">'+q.options.map((o,j)=>'<button class="rl-option" data-type-q="'+i+'" data-type-a="'+j+'">'+String.fromCharCode(65+j)+'. '+escapeHTML(o)+'</button>').join("")+'</div>':'<input class="rl-text-answer" data-type-input="'+i+'" type="text" autocomplete="off" placeholder="Nhập câu trả lời...">')+'</div>').join("");
+    $("#rl-type-workspace").innerHTML='<button class="rl-back" data-type-back>← Quay lại danh sách dạng bài</button><div class="rl-meta"><span class="rl-pill">'+(isListen?'LISTENING':'READING')+'</span><span class="rl-pill">BÀI LUYỆN MẪU</span></div><h2>'+escapeHTML(t.name)+'</h2><p class="rl-note">'+escapeHTML(t.desc)+'</p>'+media+'<div class="rl-drill-questions">'+questions+'</div><button class="btn btn-primary" data-type-check>Kiểm tra đáp án</button><div id="rl-type-result"></div><p class="rl-note">Bài tập mẫu tự biên soạn để luyện đúng kỹ năng của dạng câu hỏi này.</p>';
+    $("#rl-type-workspace").hidden=false;
+  }
+  function checkTypeDrill(){
+    const t=currentTaskTypes().find(x=>x.id===rlTaskType);if(!t)return;let score=0;
+    t.items.forEach((q,i)=>{let val;if(q.options){const selected=$('[data-type-q="'+i+'"].selected');val=selected? q.options[Number(selected.dataset.typeA)]:"";}else{val=$('[data-type-input="'+i+'"]').value.trim();}
+      const ok=String(val).toLowerCase().replace(/[.!?]/g,"").trim()===String(q.answer).toLowerCase().replace(/[.!?]/g,"").trim();if(ok)score++;
+      const input=$('[data-type-input="'+i+'"]');if(input)input.classList.add(ok?"answer-correct":"answer-wrong");
+      $$('[data-type-q="'+i+'"]').forEach((b,j)=>{b.disabled=true;if(q.options[j]===q.answer)b.classList.add("correct");if(b.classList.contains("selected")&&!ok)b.classList.add("wrong");});
+    });
+    $("#rl-type-result").innerHTML='<div class="rl-result"><strong>Kết quả: '+score+'/'+t.items.length+' câu đúng</strong><br>'+ (score===t.items.length?'Xuất sắc!': 'Xem đáp án được tô xanh và thử lại nhé.')+'</div>';
+  }
+  function renderLessonLibrary(){
+    const lessons=currentLessons();$("#rl-library-title").textContent=rlType==="reading"?"Reading mock tests":"Listening mock tests";$("#rl-count").textContent=lessons.length+" đề";
+    $("#rl-lesson-list").innerHTML=lessons.map((l,i)=>'<button class="rl-lesson-item '+(l.id===rlCurrentId?"active":"")+'" data-lesson-id="'+l.id+'"><strong>'+String(i+1).padStart(2,"0")+". "+escapeHTML(l.title)+'</strong><small>'+escapeHTML(l.level)+" · "+escapeHTML(l.topic)+" · "+l.questions.length+" câu"+'</small></button>').join("");
+    const lesson=lessons.find(x=>x.id===rlCurrentId)||lessons[0];if(lesson){rlCurrentId=lesson.id;renderLesson(lesson);}
+  }
+  function renderLesson(l){
+    const listen=rlType==="listening",label=listen?"LISTENING":"READING";
+    const passage=listen?'<p class="rl-note">Audio sử dụng giọng đọc tiếng Anh của trình duyệt; không phải file thu âm IELTS chính thức.</p><div class="rl-audio-tools"><button data-lesson-play>▶ Nghe toàn bộ bài</button><button data-lesson-stop>■ Dừng</button></div>':'<div class="rl-passage">'+escapeHTML(l.text).replace(/\\n/g,"<br>")+'</div>';
+    $("#rl-workspace").innerHTML='<div class="rl-meta"><span class="rl-pill">'+label+'</span><span class="rl-pill">'+escapeHTML(l.level)+'</span><span class="rl-pill">'+escapeHTML(l.topic)+'</span></div><h2>'+escapeHTML(l.title)+'</h2><p class="rl-note">Đề luyện tập tự biên soạn · '+l.questions.length+' câu hỏi · Làm bài rồi kiểm tra đáp án</p>'+passage+'<div>'+l.questions.map((q,i)=>'<div class="rl-question"><strong>'+(i+1)+". "+escapeHTML(q.q)+'</strong><div class="rl-options">'+q.options.map((o,j)=>'<button class="rl-option" data-rl-q="'+i+'" data-rl-a="'+j+'">'+String.fromCharCode(65+j)+". "+escapeHTML(o)+'</button>').join("")+'</div></div>').join("")+'</div><button class="btn btn-primary" data-rl-check>Kiểm tra đáp án</button><div id="rl-result"></div><p class="rl-note">Đây là đề mô phỏng tự biên soạn, không phải đề thi IELTS chính thức.</p>';
+  }
+  function checkLesson(){
+    const l=currentLessons().find(x=>x.id===rlCurrentId);if(!l)return;let score=0,answered=0;
+    l.questions.forEach((q,i)=>{const chosen=$('[data-rl-q="'+i+'"].selected'),buttons=$$('[data-rl-q="'+i+'"]');buttons.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add("correct");});if(chosen){answered++;if(Number(chosen.dataset.rlA)===q.answer)score++;else chosen.classList.add("wrong");}});
+    $("#rl-result").innerHTML='<div class="rl-result"><strong>Điểm: '+score+'/'+l.questions.length+'</strong><br>Đã trả lời '+answered+'/'+l.questions.length+' câu.</div>';
+  }
+
   function initEvents() {
     document.addEventListener("click", event => {
       const buddy = event.target.closest("[data-buddy]");
@@ -635,7 +679,13 @@
         }
         return;
       }
-      const tab=event.target.closest("[data-lesson-type]");if(tab){rlType=tab.dataset.lessonType;rlCurrentId=null;$("[data-lesson-type]").forEach(x=>x.classList.toggle("active",x===tab));renderLessonLibrary();return;}
+      const tab=event.target.closest("[data-lesson-type]");if(tab){rlType=tab.dataset.lessonType;rlCurrentId=null;rlTaskType=null;$("[data-lesson-type]").forEach(x=>x.classList.toggle("active",x===tab));renderTaskTypeLibrary();return;}
+      const typeCard=event.target.closest("[data-task-type]");if(typeCard){rlTaskType=typeCard.dataset.taskType;renderTaskTypeLibrary();$("#rl-type-workspace").scrollIntoView({behavior:"smooth",block:"start"});return;}
+      if(event.target.closest("[data-type-back]")){rlTaskType=null;$("#rl-type-workspace").hidden=true;renderTaskTypeLibrary();return;}
+      if(event.target.closest("[data-type-check]")){checkTypeDrill();return;}
+      if(event.target.closest("[data-type-play]")){const t=currentTaskTypes().find(x=>x.id===rlTaskType);if(t)speak(t.audio);return;}
+      if(event.target.closest("[data-type-stop]")){if("speechSynthesis" in window)window.speechSynthesis.cancel();return;}
+      const typeAnswer=event.target.closest(".rl-option[data-type-q]");if(typeAnswer&&!typeAnswer.disabled){$('[data-type-q="'+typeAnswer.dataset.typeQ+'"]').forEach(x=>x.classList.remove("selected"));typeAnswer.classList.add("selected");return;}
       const lessonButton=event.target.closest("[data-lesson-id]");if(lessonButton){rlCurrentId=lessonButton.dataset.lessonId;renderLessonLibrary();return;}
       if(event.target.closest("[data-rl-check]")){checkLesson();return;}
       if(event.target.closest("[data-lesson-play]")){const l=currentLessons().find(x=>x.id===rlCurrentId);if(l)speak(l.text);return;}
