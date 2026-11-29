@@ -648,7 +648,7 @@
   }
   function checkFullTypeTest(){
     const test=currentFullTypeTests().find(x=>x.id===rlTypeTestId);if(!test)return;let score=0,answered=0;
-    test.items.forEach((q,i)=>{const chosen=$('[data-full-type-q="'+i+'"].selected');const buttons=$('[data-full-type-q="'+i+'"]');if(chosen){answered++;if(q.options[Number(chosen.dataset.fullTypeA)]===q.answer)score++;}
+    test.items.forEach((q,i)=>{const chosen=$('[data-full-type-q="'+i+'"].selected');const buttons=$(`[data-full-type-q="${i}"]`);if(chosen){answered++;if(q.options[Number(chosen.dataset.fullTypeA)]===q.answer)score++;}
       buttons.forEach(b=>{b.disabled=true;if(q.options[Number(b.dataset.fullTypeA)]===q.answer)b.classList.add("correct");if(b.classList.contains("selected")&&q.options[Number(b.dataset.fullTypeA)]!==q.answer)b.classList.add("wrong");});
     });
     const unanswered=test.items.length-answered;
