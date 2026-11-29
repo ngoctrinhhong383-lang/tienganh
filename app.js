@@ -595,7 +595,6 @@
   }
 
 
-  let rlType="reading",rlCurrentId=null;
   function currentLessons(){return (window.IELTS_LESSONS||{})[rlType]||[];}
   function renderLessonLibrary(){
     const lessons=currentLessons();$("#rl-library-title").textContent=rlType==="reading"?"Reading mock tests":"Listening mock tests";$("#rl-count").textContent=lessons.length+" đề đầy đủ";
