@@ -63,7 +63,8 @@ Cambridge and Oxford dictionary pages are linked as external references. This pr
 The 2,024 records comprise 994 original vocabulary records and 1,030 collocation records. The collocation records are supplementary phrase-learning entries linked to their base vocabulary item; they are not 1,030 additional standalone dictionary definitions. Repeated headwords/phrases are deduplicated in the 2,000 distinct searchable terms count.
 
 
-## IELTS Reading & Listening mock practice
-- The practice area now includes an original Reading mock and an original Listening mock, each with 40 multiple-choice questions and automatic answer checking.
-- Reading contains three themed passages. Listening contains four sections and can be played using the device/browser's English text-to-speech voice; it is not professionally recorded IELTS audio.
-- These are original practice materials, not official IELTS papers. The current passages and listening scripts are shorter than the full official test's typical timing and length; further expansion is still needed before describing them as full-length exam simulations.
+## IELTS Reading & Listening practice library
+- The site includes 10 original Reading practice sets and 10 original Listening practice sets.
+- Set 1 in each library has 40 questions; sets 2–10 have 20 questions each and are shorter practice sets, not full IELTS-length papers.
+- Reading practice uses original passages across environment, technology, education, health, work, cities, culture, science and tourism.
+- Listening practice uses browser/device text-to-speech, not professionally recorded audio. These are practice materials, not official IELTS papers.
