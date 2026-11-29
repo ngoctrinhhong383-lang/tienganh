@@ -598,14 +598,17 @@
   let rlType="reading",rlCurrentId=null;
   function currentLessons(){return (window.IELTS_LESSONS||{})[rlType]||[];}
   function renderLessonLibrary(){
-    const lessons=currentLessons();$("#rl-library-title").textContent=rlType==="reading"?"Reading library":"Listening library";$("#rl-count").textContent=lessons.length+" bài";
-    $("#rl-lesson-list").innerHTML=lessons.map((l,i)=>'<button class="rl-lesson-item '+(l.id===rlCurrentId?"active":"")+'" data-lesson-id="'+l.id+'"><strong>'+String(i+1).padStart(2,"0")+". "+escapeHTML(l.title)+'</strong><small>'+escapeHTML(l.level)+" · "+escapeHTML(l.topic)+'</small></button>').join("");
+    const lessons=currentLessons();$("#rl-library-title").textContent=rlType==="reading"?"Reading mock tests":"Listening mock tests";$("#rl-count").textContent=lessons.length+" đề đầy đủ";
+    $("#rl-lesson-list").innerHTML=lessons.map((l,i)=>'<button class="rl-lesson-item '+(l.id===rlCurrentId?"active":"")+'" data-lesson-id="'+l.id+'"><strong>'+String(i+1).padStart(2,"0")+". "+escapeHTML(l.title)+'</strong><small>'+escapeHTML(l.level)+" · "+escapeHTML(l.topic)+" · "+l.questions.length+" câu"+'</small></button>').join("");
     const lesson=lessons.find(x=>x.id===rlCurrentId)||lessons[0];if(lesson){rlCurrentId=lesson.id;renderLesson(lesson);}
   }
   function renderLesson(l){
     const listen=rlType==="listening";
-    const passage=listen?'<p class="rl-note">Bài nghe dùng giọng đọc tiếng Anh có sẵn trên trình duyệt/thiết bị.</p><div class="rl-audio-tools"><button data-lesson-play>▶ Nghe bài</button><button data-lesson-stop>■ Dừng</button></div>':'<div class="rl-passage">'+escapeHTML(l.text)+'</div>';
-    $("#rl-workspace").innerHTML='<div class="rl-meta"><span class="rl-pill">'+(listen?"LISTENING":"READING")+'</span><span class="rl-pill">'+escapeHTML(l.level)+'</span><span class="rl-pill">'+escapeHTML(l.topic)+'</span></div><h2>'+escapeHTML(l.title)+'</h2>'+passage+'<div>'+l.questions.map((q,i)=>'<div class="rl-question"><strong>'+(i+1)+". "+escapeHTML(q.q)+'</strong><div class="rl-options">'+q.options.map((o,j)=>'<button class="rl-option" data-rl-q="'+i+'" data-rl-a="'+j+'">'+String.fromCharCode(65+j)+". "+escapeHTML(o)+'</button>').join("")+'</div></div>').join("")+'</div><button class="btn btn-primary" data-rl-check>Kiểm tra đáp án</button><div id="rl-result"></div><p class="rl-note">Bài tập tự biên soạn, không phải đề thi IELTS chính thức.</p>';
+    const label=listen?"LISTENING":"READING";
+    const passage=listen
+      ? '<p class="rl-note">Audio sử dụng giọng đọc tiếng Anh của trình duyệt. Đây là bản đọc tự động, không phải file thu âm IELTS chính thức.</p><div class="rl-audio-tools"><button data-lesson-play>▶ Nghe toàn bộ bài</button><button data-lesson-stop>■ Dừng</button></div>'
+      : '<div class="rl-passage">'+escapeHTML(l.text).replace(/\n/g,"<br>")+'</div>';
+    $("#rl-workspace").innerHTML='<div class="rl-meta"><span class="rl-pill">'+label+'</span><span class="rl-pill">'+escapeHTML(l.level)+'</span><span class="rl-pill">'+escapeHTML(l.topic)+'</span></div><h2>'+escapeHTML(l.title)+'</h2><p class="rl-note">Đề luyện tập tự biên soạn · '+l.questions.length+' câu hỏi · Làm bài rồi kiểm tra đáp án</p>'+passage+'<div>'+l.questions.map((q,i)=>'<div class="rl-question"><strong>'+(i+1)+". "+escapeHTML(q.q)+'</strong><div class="rl-options">'+q.options.map((o,j)=>'<button class="rl-option" data-rl-q="'+i+'" data-rl-a="'+j+'">'+String.fromCharCode(65+j)+". "+escapeHTML(o)+'</button>').join("")+'</div></div>').join("")+'</div><button class="btn btn-primary" data-rl-check>Kiểm tra đáp án</button><div id="rl-result"></div><p class="rl-note">Đây là đề mô phỏng tự biên soạn, không phải đề thi IELTS chính thức.</p>';
   }
   function checkLesson(){
     const l=currentLessons().find(x=>x.id===rlCurrentId);if(!l)return;let score=0,answered=0;
