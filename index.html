@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="data.js" defer></script>
+  <script src="lessons.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -27,6 +28,7 @@
         <a class="nav-link active" href="#home" data-view="home"><span>⌂</span> Tổng quan</a>
         <a class="nav-link" href="#dictionary" data-view="dictionary"><span>▤</span> Từ điển</a>
         <a class="nav-link" href="#practice" data-view="practice"><span>✦</span> Luyện tập</a>
+        <a class="nav-link" href="#reading-listening" data-view="reading-listening"><span>📚</span> Reading & Listening <b class="nav-count">24</b></a>
         <a class="nav-link" href="#speaking" data-view="speaking"><span>🎙</span> Speaking 1 vs 1 <b class="nav-count">NEW</b></a>
         <a class="nav-link" href="#games" data-view="games"><span>◈</span> Trò chơi <b class="nav-count">7</b></a>
         <a class="nav-link" href="#saved" data-view="saved"><span>♡</span> Từ đã lưu</a>
@@ -73,6 +75,11 @@
         </div>
       </header>
 
+      <section class="view" id="view-reading-listening">
+        <div class="section-heading"><div><span class="eyebrow muted">IELTS SKILLS LIBRARY</span><h2>Reading & Listening Studio</h2><p class="subtle-note">24 bài luyện tập tự biên soạn · Có câu hỏi và đáp án tự động</p></div></div>
+        <div class="rl-tabs"><button class="rl-tab active" data-lesson-type="reading">📖 Reading · 12 bài</button><button class="rl-tab" data-lesson-type="listening">🎧 Listening · 12 bài</button></div>
+        <div class="rl-layout"><aside class="content-card rl-library"><div class="rl-library-head"><strong id="rl-library-title">Reading library</strong><span id="rl-count">12 bài</span></div><div id="rl-lesson-list" class="rl-lesson-list"></div></aside><article class="content-card rl-workspace" id="rl-workspace"><div class="empty-state"><strong>Chọn một bài để bắt đầu</strong>Chọn bài ở danh sách bên trái nhé.</div></article></div>
+      </section>
       <section class="view active-view" id="view-home">
         <div class="hero-panel">
           <div class="hero-copy">
