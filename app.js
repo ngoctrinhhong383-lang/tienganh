@@ -640,16 +640,28 @@
   }
   function renderFullTypeTestLibrary(type,tests){
     const selected=tests.find(x=>x.id===rlTypeTestId)||tests[0];rlTypeTestId=selected.id;
+    const isListen=(selected.skill||rlType)==="listening";
     const list='<div class="rl-full-test-list">'+tests.map((x,i)=>'<button class="rl-lesson-item '+(x.id===selected.id?'active':'')+'" data-full-type-test="'+escapeHTML(x.id)+'"><strong>'+String(i+1).padStart(2,"0")+'. '+escapeHTML(x.title)+'</strong><small>'+escapeHTML(x.level)+' · '+x.items.length+' câu · '+x.minutes+' phút</small></button>').join("")+'</div>';
-    const passages=selected.passages.map(p=>'<section class="rl-full-passage"><h3>'+escapeHTML(p.title)+'</h3><div class="rl-passage">'+escapeHTML(p.text).replace(/\n/g,"<br>")+'</div></section>').join("");
-    const questions=selected.items.map((q,i)=>'<div class="rl-question"><strong>'+(i+1)+'. '+escapeHTML(q.q)+'</strong><div class="rl-options">'+q.options.map((o,j)=>'<button class="rl-option" data-full-type-q="'+i+'" data-full-type-a="'+j+'">'+String.fromCharCode(65+j)+'. '+escapeHTML(o)+'</button>').join("")+'</div></div>').join("");
-    $("#rl-type-workspace").innerHTML='<button class="rl-back" data-type-back>← Quay lại danh sách dạng bài</button><div class="rl-meta"><span class="rl-pill">READING</span><span class="rl-pill">'+escapeHTML(selected.level)+'</span><span class="rl-pill">'+selected.items.length+' CÂU</span><span class="rl-pill">'+selected.minutes+' PHÚT</span></div><h2>'+escapeHTML(type.name)+'</h2><p class="rl-note">'+tests.length+' đề full-length đã xuất bản cho dạng này. Chọn đề để bắt đầu.</p>'+list+'<h2>'+escapeHTML(selected.title)+'</h2>'+passages+'<h3>Questions 1–'+selected.items.length+'</h3><p class="rl-note">Choose TRUE, FALSE or NOT GIVEN for each statement.</p><div class="rl-drill-questions">'+questions+'</div><button class="btn btn-primary" data-full-type-check>Chấm bài 40 câu</button><div id="rl-full-type-result"></div><p class="rl-note">Đề luyện tập tự biên soạn theo phong cách IELTS Academic Reading; không phải đề thi chính thức.</p>';
+    const passages=(selected.passages||[]).map(p=>'<section class="rl-full-passage"><h3>'+escapeHTML(p.title)+'</h3><div class="rl-passage">'+escapeHTML(p.text).replace(/\n/g,"<br>")+'</div></section>').join("");
+    const audio=isListen?'<p class="rl-note">Audio được đọc bằng giọng tổng hợp của trình duyệt, không phải bản thu âm IELTS chính thức.</p><div class="rl-audio-tools"><button data-full-type-play>▶ Nghe bài</button><button data-full-type-stop>■ Dừng</button></div>':'';
+    const questions=selected.items.map((q,i)=>'<div class="rl-question"><strong>'+(i+1)+'. '+escapeHTML(q.q)+'</strong>'+(q.options?'<div class="rl-options">'+q.options.map((o,j)=>'<button class="rl-option" data-full-type-q="'+i+'" data-full-type-a="'+j+'">'+String.fromCharCode(65+j)+'. '+escapeHTML(o)+'</button>').join("")+'</div>':'<input class="rl-text-answer" data-full-type-input="'+i+'" type="text" autocomplete="off" placeholder="Nhập câu trả lời...">')+'</div>').join("");
+    $("#rl-type-workspace").innerHTML='<button class="rl-back" data-type-back>← Quay lại danh sách dạng bài</button><div class="rl-meta"><span class="rl-pill">'+(isListen?'LISTENING':'READING')+'</span><span class="rl-pill">'+escapeHTML(selected.level)+'</span><span class="rl-pill">'+selected.items.length+' CÂU</span><span class="rl-pill">'+selected.minutes+' PHÚT</span></div><h2>'+escapeHTML(type.name)+'</h2><p class="rl-note">'+tests.length+' đề full-length trong thư viện này. Chọn đề để bắt đầu.</p>'+list+'<h2>'+escapeHTML(selected.title)+'</h2>'+audio+passages+'<h3>Questions 1–'+selected.items.length+'</h3><p class="rl-note">'+escapeHTML(selected.instructions||'Answer all questions using the information in the passage or recording.')+'</p><div class="rl-drill-questions">'+questions+'</div><button class="btn btn-primary" data-full-type-check>Chấm bài '+selected.items.length+' câu</button><div id="rl-full-type-result"></div><p class="rl-note">Đề luyện tập tự biên soạn theo phong cách IELTS; không phải đề thi chính thức.</p>';
     $("#rl-type-workspace").hidden=false;
   }
   function checkFullTypeTest(){
     const test=currentFullTypeTests().find(x=>x.id===rlTypeTestId);if(!test)return;let score=0,answered=0;
-    test.items.forEach((q,i)=>{const chosen=$('[data-full-type-q="'+i+'"].selected');const buttons=$(`[data-full-type-q="${i}"]`);if(chosen){answered++;if(q.options[Number(chosen.dataset.fullTypeA)]===q.answer)score++;}
-      buttons.forEach(b=>{b.disabled=true;if(q.options[Number(b.dataset.fullTypeA)]===q.answer)b.classList.add("correct");if(b.classList.contains("selected")&&q.options[Number(b.dataset.fullTypeA)]!==q.answer)b.classList.add("wrong");});
+    test.items.forEach((q,i)=>{
+      const chosen=$('[data-full-type-q="'+i+'"].selected'),input=$('[data-full-type-input="'+i+'"]');
+      const buttons=$('[data-full-type-q="'+i+'"]');
+      let value="";
+      if(q.options){if(chosen){answered++;value=q.options[Number(chosen.dataset.fullTypeA)];}}
+      else if(input){value=input.value.trim();if(value)answered++;input.disabled=true;}
+      const norm=v=>String(v||"").toLowerCase().trim().replace(/[.,!?;:]/g,"").replace(/\s+/g," ");
+      const acceptable=Array.isArray(q.acceptableAnswers)?q.acceptableAnswers:[q.answer];
+      const correct=acceptable.some(a=>norm(a)===norm(value));
+      if(correct)score++;
+      buttons.forEach(b=>{b.disabled=true;if(q.options[Number(b.dataset.fullTypeA)]===q.answer)b.classList.add("correct");if(b.classList.contains("selected")&&!correct)b.classList.add("wrong");});
+      if(input)input.classList.add(correct?"answer-correct":"answer-wrong");
     });
     const unanswered=test.items.length-answered;
     $("#rl-full-type-result").innerHTML='<div class="rl-result"><strong>Kết quả: '+score+'/'+test.items.length+' câu đúng</strong><br>Đã trả lời '+answered+'/'+test.items.length+' câu · Bỏ trống '+unanswered+' câu.<br><br>'+test.items.map((q,i)=>(i+1)+'. '+escapeHTML(q.answer)+' — '+escapeHTML(q.explanation||'')).join('<br>')+'</div>';
