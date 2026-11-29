@@ -9,6 +9,8 @@ A responsive IELTS vocabulary learning website built with vanilla HTML, CSS and 
 - Cambridge Dictionary and Oxford Learner's Dictionaries reference links.
 - Seven interactive practice games: flashcards, word matching, meaning quiz, sentence builder, listening lab, spelling sprint and timed sprint.
 - Practice decks can be filtered by target band and topic.
+- 12 original Reading passages and 12 original Listening scripts, each with three multiple-choice questions and automatic answer checking.
+- Browser text-to-speech playback for Listening scripts; voice quality depends on the user's device and browser.
 - Original IELTS-style Speaking and Writing prompts for extra practice.
 - Official IELTS sample-test links from IELTS.org, British Council and Cambridge English.
 - Original Voca owl mascot, colourful topic cards and responsive light/dark themes.
