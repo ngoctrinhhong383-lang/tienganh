@@ -620,7 +620,7 @@
   function currentTaskTypes(){return ((window.IELTS_TASK_TYPES||{})[rlType]||[]);}
   function renderTaskTypeLibrary(){
     const grid=$("#rl-type-grid"), intro=$("#rl-type-intro"), workspace=$("#rl-type-workspace"), mock=$("#rl-mock-area");
-    $(".rl-tab").forEach(x=>x.classList.toggle("active",x.dataset.lessonType===(rlMockMode?"mock":rlType)));
+    $$(".rl-tab").forEach(x=>x.classList.toggle("active",x.dataset.lessonType===(rlMockMode?"mock":rlType)));
     if(rlMockMode){grid.hidden=true;intro.hidden=true;workspace.hidden=true;mock.hidden=false;renderLessonLibrary();return;}
     mock.hidden=true;grid.hidden=false;intro.hidden=false;workspace.hidden=!rlTaskType;
     const types=currentTaskTypes();
@@ -679,13 +679,13 @@
         }
         return;
       }
-      const tab=event.target.closest("[data-lesson-type]");if(tab){if(tab.dataset.lessonType==="mock"){rlMockMode=true;rlMockKind=rlType;}else{rlMockMode=false;rlType=tab.dataset.lessonType;}rlCurrentId=null;rlTaskType=null;$("[data-lesson-type]").forEach(x=>x.classList.toggle("active",x===tab));renderTaskTypeLibrary();return;}
+      const tab=event.target.closest("[data-lesson-type]");if(tab){if(tab.dataset.lessonType==="mock"){rlMockMode=true;rlMockKind=rlType;}else{rlMockMode=false;rlType=tab.dataset.lessonType;}rlCurrentId=null;rlTaskType=null;$$("[data-lesson-type]").forEach(x=>x.classList.toggle("active",x===tab));renderTaskTypeLibrary();return;}
       const typeCard=event.target.closest("[data-task-type]");if(typeCard){rlTaskType=typeCard.dataset.taskType;renderTaskTypeLibrary();$("#rl-type-workspace").scrollIntoView({behavior:"smooth",block:"start"});return;}
       if(event.target.closest("[data-type-back]")){rlTaskType=null;$("#rl-type-workspace").hidden=true;renderTaskTypeLibrary();return;}
       if(event.target.closest("[data-type-check]")){checkTypeDrill();return;}
       if(event.target.closest("[data-type-play]")){const t=currentTaskTypes().find(x=>x.id===rlTaskType);if(t)speak(t.audio);return;}
       if(event.target.closest("[data-type-stop]")){if("speechSynthesis" in window)window.speechSynthesis.cancel();return;}
-      const typeAnswer=event.target.closest(".rl-option[data-type-q]");if(typeAnswer&&!typeAnswer.disabled){$("[data-type-q=\""+typeAnswer.dataset.typeQ+"\"]").forEach(x=>x.classList.remove("selected"));typeAnswer.classList.add("selected");return;}
+      const typeAnswer=event.target.closest(".rl-option[data-type-q]");if(typeAnswer&&!typeAnswer.disabled){$$("[data-type-q=\""+typeAnswer.dataset.typeQ+"\"]").forEach(x=>x.classList.remove("selected"));typeAnswer.classList.add("selected");return;}
       const lessonButton=event.target.closest("[data-lesson-id]");if(lessonButton){rlCurrentId=lessonButton.dataset.lessonId;renderLessonLibrary();return;}
       if(event.target.closest("[data-rl-check]")){checkLesson();return;}
       if(event.target.closest("[data-lesson-play]")){const l=currentLessons().find(x=>x.id===rlCurrentId);if(l)speak(l.text);return;}
