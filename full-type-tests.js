@@ -82,5 +82,79 @@ The Mereton project has attracted visits from planners in other regions. Its des
       ].map((x,i)=>({q:x[0],answer:x[1],options:["TRUE","FALSE","NOT GIVEN"],passage:x[2],explanation:x[1]==="NOT GIVEN"?"Bài đọc không cung cấp thông tin này.":x[1]==="TRUE"?"Thông tin phù hợp với nội dung bài đọc.":"Thông tin trái với nội dung bài đọc."}))
     }]
   },
+    ,{
+      id:"tfng-02",title:"Test 2 · The future of urban food",level:"Band 6.0–7.0",minutes:60,
+      passages:[
+        {title:"Passage 1 — Farms above the street",text:`As cities expand, planners are looking for ways to produce food closer to the people who consume it. Rooftop farms have attracted attention because they use space that is often overlooked. A typical project may place lightweight growing beds on the roof of an office, school or apartment building. Some projects grow leafy vegetables in soil, while others use hydroponic systems in which plant roots receive water containing dissolved nutrients.
+
+The first challenge is structural. Before a roof can be converted, engineers must assess the building's load capacity, waterproofing and access routes. Wet soil is considerably heavier than dry growing medium, and water tanks add further weight. For this reason, some projects use shallow beds and lightweight materials. A building that cannot support a farm may still be suitable for a small greenhouse if the structure is reinforced, although reinforcement can make the project too expensive.
+
+Rooftop farms are not automatically more environmentally friendly than conventional farms. Their energy use depends on lighting, pumps, heating and cooling. A greenhouse that relies on artificial lighting throughout the winter may consume substantial electricity. By contrast, an open-air roof garden can use sunlight directly but may face stronger winds and more variable temperatures. Researchers therefore recommend assessing each project over its full life cycle rather than judging it by location alone.
+
+The social role of rooftop farms can be significant. At a housing complex in Eastford, residents share responsibility for planting and harvesting. The project coordinator says that the garden has created opportunities for neighbours to meet, but participation is uneven. Some residents volunteer every week, while others prefer to buy produce at a reduced price. The organisers have introduced short weekend sessions for beginners, yet they have not made participation compulsory.
+
+Commercial rooftop farms face a different set of pressures. They must compete with wholesale suppliers and maintain reliable harvests. A business in the city centre sells herbs to nearby restaurants, reducing the distance between producer and customer. However, the owner notes that delivery by bicycle is not always possible during heavy rain, so a small electric van is also used. The business has not yet reached the production volume needed to supply large supermarket chains.`},
+        {title:"Passage 2 — What consumers really value",text:`Claims about local food often focus on freshness and reduced transport. Yet consumer decisions are shaped by price, convenience, trust and habit as well as distance. A vegetable grown ten kilometres away may have a larger environmental footprint than one transported from farther away if the local crop requires heated greenhouses and the imported crop is grown outdoors in a suitable climate.
+
+A study by the Centre for Food Systems followed shopping choices in three towns for twelve months. Participants scanned receipts and completed short monthly surveys. The researchers compared purchases from farmers' markets, supermarkets and online delivery services. They found that shoppers who visited farmers' markets bought a wider range of seasonal vegetables, but the study did not establish that these households spent less overall. Market prices varied considerably between towns and across the year.
+
+Trust was another important factor. Interviewees were more confident about the origin of food when sellers could explain where and how it had been produced. Labels alone were less influential when shoppers did not recognise the certification scheme. The researchers concluded that clear information from retailers could help consumers make informed choices, although they cautioned that interviews measure reported attitudes rather than every decision made in a shop.
+
+The study also considered food waste. Households that planned meals and stored vegetables correctly discarded less produce, regardless of whether they bought locally or from a large supermarket. The authors argued that reducing waste may be as important as changing the source of food. They recommended practical storage advice and smaller package options, particularly for people living alone.
+
+One unexpected finding concerned online shopping. Participants who ordered groceries online were more likely to compare unit prices, but they were not necessarily more likely to choose seasonal products. The researchers suggested that digital platforms could make seasonal options easier to identify. They did not test whether such a change would lead to a lasting shift in purchasing behaviour.`},
+        {title:"Passage 3 — Designing resilient food networks",text:`A city food network includes farms, wholesalers, markets, shops, transport systems and the people who prepare meals. Disruption at one point can affect the entire chain. Severe weather may damage crops, a fuel shortage can delay deliveries, and a temporary closure at a distribution centre can leave retailers with fewer supplies. Recent planning work has therefore focused on resilience rather than on maximising efficiency alone.
+
+One proposal is to diversify supply. If a city depends heavily on a single growing region, a poor harvest there can have widespread consequences. Purchasing from several regions may reduce this risk, although it can increase administrative costs. Some councils have also supported small producers through public procurement contracts for schools and hospitals. These contracts can provide predictable demand, but suppliers must meet food safety standards and deliver quantities on schedule.
+
+Storage is another part of resilience. Refrigerated warehouses help preserve perishable food, but they require reliable electricity. Community organisations have experimented with shared storage rooms and cooperative purchasing. Such arrangements can help small shops negotiate better prices, yet they depend on effective management and agreement about how costs are divided. A pilot in Northport ended after two years because the participating shops could not agree on a fair membership fee; the report did not attribute the closure to a lack of customer interest.
+
+Food policy also has a social dimension. During a supply disruption, low-income households may be less able to absorb price increases. Several cities have tested vouchers that can be used at participating markets. Early evaluations suggest that the vouchers increase access to fresh produce among eligible families, but the programmes differ in their eligibility rules and funding arrangements. Researchers say that longer studies are needed to understand whether the benefits continue after the vouchers expire.
+
+Experts argue that no single intervention can make an urban food system resilient. Local production, diverse suppliers, adequate storage, fair access and reliable transport all play a role. The right combination depends on geography, income patterns and existing infrastructure. They recommend regular reviews because a network that works well in normal conditions may respond poorly to a new kind of disruption.`}
+      ],
+      items:[
+        ["Rooftop farms can be established on several types of urban buildings.","TRUE","P1"],
+        ["Hydroponic systems always use less water than soil-based systems.","NOT GIVEN","P1"],
+        ["Engineers need to consider the weight of wet growing materials.","TRUE","P1"],
+        ["Every building can support a rooftop farm without structural changes.","FALSE","P1"],
+        ["Reinforcing a roof may make a proposed farm financially impractical.","TRUE","P1"],
+        ["All rooftop farms use artificial lighting during winter.","FALSE","P1"],
+        ["Open-air roof gardens may experience stronger winds than ground-level gardens.","TRUE","P1"],
+        ["The Eastford project requires every resident to work in the garden.","FALSE","P1"],
+        ["Some Eastford residents prefer to purchase discounted vegetables instead of volunteering.","TRUE","P1"],
+        ["The weekend beginner sessions are held every evening.","NOT GIVEN","P1"],
+        ["The Eastford garden has increased the market value of nearby apartments.","NOT GIVEN","P1"],
+        ["The city-centre herb business supplies some nearby restaurants.","TRUE","P1"],
+        ["The herb business uses bicycles for every delivery.","FALSE","P1"],
+        ["The business currently supplies several large supermarket chains.","FALSE","P1"],
+        ["The owner has calculated the exact annual carbon savings of the business.","NOT GIVEN","P1"],
+        ["The researchers recommend evaluating rooftop farms across their whole life cycle.","TRUE","P1"],
+        ["The Centre for Food Systems study lasted one year.","TRUE","P2"],
+        ["The study included shoppers from three towns.","TRUE","P2"],
+        ["Farmers' market customers bought a wider variety of seasonal vegetables.","TRUE","P2"],
+        ["The researchers proved that farmers' market shoppers spent less money overall.","FALSE","P2"],
+        ["Prices at farmers' markets were identical in all three towns.","FALSE","P2"],
+        ["Shoppers often trusted food origins more when sellers could explain production methods.","TRUE","P2"],
+        ["Every participant understood the certification labels used by retailers.","NOT GIVEN","P2"],
+        ["The researchers used interviews as the only source of information.","FALSE","P2"],
+        ["Meal planning was associated with lower levels of household food waste.","TRUE","P2"],
+        ["Buying local food always resulted in less food waste.","FALSE","P2"],
+        ["The authors recommended offering smaller food packages for some households.","TRUE","P2"],
+        ["Online shoppers were more likely to compare unit prices.","TRUE","P2"],
+        ["The study confirmed that online shoppers consistently chose seasonal produce.","FALSE","P2"],
+        ["The researchers tested a digital tool that successfully changed shopping habits.","NOT GIVEN","P2"],
+        ["A city food network includes transport and food preparation.","TRUE","P3"],
+        ["Relying on one growing region can make a city vulnerable to a poor harvest.","TRUE","P3"],
+        ["Buying from multiple regions may increase administrative costs.","TRUE","P3"],
+        ["All small producers automatically qualify for public procurement contracts.","FALSE","P3"],
+        ["The Northport shared-storage pilot ended because shops disagreed about membership fees.","TRUE","P3"],
+        ["The Northport report blamed the closure on a lack of customer interest.","FALSE","P3"],
+        ["Vouchers have been tested as a way to improve access to fresh produce.","TRUE","P3"],
+        ["All cities use identical eligibility rules for food vouchers.","FALSE","P3"],
+        ["Researchers already know that voucher benefits continue long after programmes end.","FALSE","P3"],
+        ["Experts believe the best resilience plan depends partly on local conditions.","TRUE","P3"]
+      ].map(x=>({q:x[0],answer:x[1],options:["TRUE","FALSE","NOT GIVEN"],passage:x[2],explanation:x[1]==="NOT GIVEN"?"Bài đọc không cung cấp thông tin này.":x[1]==="TRUE"?"Thông tin phù hợp với nội dung bài đọc.":"Thông tin trái với nội dung bài đọc."}))
+    },
   listening: {}
 };
