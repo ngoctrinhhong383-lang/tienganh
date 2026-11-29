@@ -163,6 +163,7 @@
     $("#breadcrumb-current").textContent = view.charAt(0).toUpperCase() + view.slice(1);
     $("#sidebar").classList.remove("open");
     if (view === "dictionary") renderDictionary();
+    if (view === "reading-listening") renderLessonLibrary();
     if (view === "saved") renderSaved();
     if (view === "progress") renderStats();
     if (view === "speaking") renderSpeakingSetup();
@@ -593,6 +594,25 @@
     ).join("");
   }
 
+
+  let rlType="reading",rlCurrentId=null;
+  function currentLessons(){return (window.IELTS_LESSONS||{})[rlType]||[];}
+  function renderLessonLibrary(){
+    const lessons=currentLessons();$("#rl-library-title").textContent=rlType==="reading"?"Reading library":"Listening library";$("#rl-count").textContent=lessons.length+" bài";
+    $("#rl-lesson-list").innerHTML=lessons.map((l,i)=>'<button class="rl-lesson-item '+(l.id===rlCurrentId?"active":"")+'" data-lesson-id="'+l.id+'"><strong>'+String(i+1).padStart(2,"0")+". "+escapeHTML(l.title)+'</strong><small>'+escapeHTML(l.level)+" · "+escapeHTML(l.topic)+'</small></button>').join("");
+    const lesson=lessons.find(x=>x.id===rlCurrentId)||lessons[0];if(lesson){rlCurrentId=lesson.id;renderLesson(lesson);}
+  }
+  function renderLesson(l){
+    const listen=rlType==="listening";
+    const passage=listen?'<p class="rl-note">Bài nghe dùng giọng đọc tiếng Anh có sẵn trên trình duyệt/thiết bị.</p><div class="rl-audio-tools"><button data-lesson-play>▶ Nghe bài</button><button data-lesson-stop>■ Dừng</button></div>':'<div class="rl-passage">'+escapeHTML(l.text)+'</div>';
+    $("#rl-workspace").innerHTML='<div class="rl-meta"><span class="rl-pill">'+(listen?"LISTENING":"READING")+'</span><span class="rl-pill">'+escapeHTML(l.level)+'</span><span class="rl-pill">'+escapeHTML(l.topic)+'</span></div><h2>'+escapeHTML(l.title)+'</h2>'+passage+'<div>'+l.questions.map((q,i)=>'<div class="rl-question"><strong>'+(i+1)+". "+escapeHTML(q.q)+'</strong><div class="rl-options">'+q.options.map((o,j)=>'<button class="rl-option" data-rl-q="'+i+'" data-rl-a="'+j+'">'+String.fromCharCode(65+j)+". "+escapeHTML(o)+'</button>').join("")+'</div></div>').join("")+'</div><button class="btn btn-primary" data-rl-check>Kiểm tra đáp án</button><div id="rl-result"></div><p class="rl-note">Bài tập tự biên soạn, không phải đề thi IELTS chính thức.</p>';
+  }
+  function checkLesson(){
+    const l=currentLessons().find(x=>x.id===rlCurrentId);if(!l)return;let score=0,answered=0;
+    l.questions.forEach((q,i)=>{const chosen=$('[data-rl-q="'+i+'"].selected');const buttons=$('[data-rl-q="'+i+'"]');buttons.forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add("correct");});if(chosen){answered++;if(Number(chosen.dataset.rlA)===q.answer)score++;else chosen.classList.add("wrong");}});
+    $("#rl-result").innerHTML='<div class="rl-result"><strong>Điểm: '+score+'/'+l.questions.length+'</strong><br>Đã trả lời '+answered+'/'+l.questions.length+' câu.</div>';
+  }
+
   function initEvents() {
     document.addEventListener("click", event => {
       const buddy = event.target.closest("[data-buddy]");
@@ -612,6 +632,12 @@
         }
         return;
       }
+      const tab=event.target.closest("[data-lesson-type]");if(tab){rlType=tab.dataset.lessonType;rlCurrentId=null;$("[data-lesson-type]").forEach(x=>x.classList.toggle("active",x===tab));renderLessonLibrary();return;}
+      const lessonButton=event.target.closest("[data-lesson-id]");if(lessonButton){rlCurrentId=lessonButton.dataset.lessonId;renderLessonLibrary();return;}
+      if(event.target.closest("[data-rl-check]")){checkLesson();return;}
+      if(event.target.closest("[data-lesson-play]")){const l=currentLessons().find(x=>x.id===rlCurrentId);if(l)speak(l.text);return;}
+      if(event.target.closest("[data-lesson-stop]")){if("speechSynthesis" in window)window.speechSynthesis.cancel();return;}
+      const answer=event.target.closest(".rl-option");if(answer&&!answer.disabled){$("[data-rl-q=\""+answer.dataset.rlQ+"\"]").forEach(x=>x.classList.remove("selected"));answer.classList.add("selected");return;}
       const nav = event.target.closest("[data-view]");
       if (nav) { event.preventDefault(); navigate(nav.dataset.view); return; }
       const go = event.target.closest("[data-go]");
@@ -690,7 +716,7 @@
     });
     window.addEventListener("hashchange", () => {
       const view = window.location.hash.slice(1);
-      if (["home", "dictionary", "practice", "games", "speaking", "writing", "saved", "progress"].includes(view)) navigate(view);
+      if (["home", "dictionary", "practice", "reading-listening", "games", "speaking", "writing", "saved", "progress"].includes(view)) navigate(view);
     });
   }
 
@@ -705,7 +731,7 @@
     renderSaved();
     initEvents();
     const initialView = window.location.hash.slice(1);
-    if (["dictionary", "practice", "games", "saved", "progress"].includes(initialView)) navigate(initialView);
+    if (["dictionary", "practice", "reading-listening", "games", "saved", "progress"].includes(initialView)) navigate(initialView);
   }
 
   document.addEventListener("DOMContentLoaded", init);
