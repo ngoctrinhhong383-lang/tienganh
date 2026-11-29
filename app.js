@@ -690,7 +690,7 @@
       if(event.target.closest("[data-rl-check]")){checkLesson();return;}
       if(event.target.closest("[data-lesson-play]")){const l=currentLessons().find(x=>x.id===rlCurrentId);if(l)speak(l.text);return;}
       if(event.target.closest("[data-lesson-stop]")){if("speechSynthesis" in window)window.speechSynthesis.cancel();return;}
-      const answer=event.target.closest(".rl-option");if(answer&&!answer.disabled){$("[data-rl-q=\""+answer.dataset.rlQ+"\"]").forEach(x=>x.classList.remove("selected"));answer.classList.add("selected");return;}
+      const answer=event.target.closest(".rl-option");if(answer&&!answer.disabled){$$("[data-rl-q=\""+answer.dataset.rlQ+"\"]").forEach(x=>x.classList.remove("selected"));answer.classList.add("selected");return;}
       const nav = event.target.closest("[data-view]");
       if (nav) { event.preventDefault(); navigate(nav.dataset.view); return; }
       const go = event.target.closest("[data-go]");
