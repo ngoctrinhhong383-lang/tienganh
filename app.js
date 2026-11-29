@@ -704,7 +704,7 @@
       if(event.target.closest("[data-type-check]")){checkTypeDrill();return;}
       const fullTypeTest=event.target.closest("[data-full-type-test]");if(fullTypeTest){rlTypeTestId=fullTypeTest.dataset.fullTypeTest;const t=currentTaskTypes().find(x=>x.id===rlTaskType);if(t)renderTypeDrill(t);return;}
       if(event.target.closest("[data-full-type-check]")){checkFullTypeTest();return;}
-      const fullTypeAnswer=event.target.closest(".rl-option[data-full-type-q]");if(fullTypeAnswer&&!fullTypeAnswer.disabled){$("[data-full-type-q=\""+fullTypeAnswer.dataset.fullTypeQ+"\"]").forEach(x=>x.classList.remove("selected"));fullTypeAnswer.classList.add("selected");return;}
+      const fullTypeAnswer=event.target.closest(".rl-option[data-full-type-q]");if(fullTypeAnswer&&!fullTypeAnswer.disabled){$$("[data-full-type-q=\""+fullTypeAnswer.dataset.fullTypeQ+"\"]").forEach(x=>x.classList.remove("selected"));fullTypeAnswer.classList.add("selected");return;}
       if(event.target.closest("[data-type-play]")){const t=currentTaskTypes().find(x=>x.id===rlTaskType);if(t)speak(t.audio);return;}
       if(event.target.closest("[data-type-stop]")){if("speechSynthesis" in window)window.speechSynthesis.cancel();return;}
       const typeAnswer=event.target.closest(".rl-option[data-type-q]");if(typeAnswer&&!typeAnswer.disabled){$$("[data-type-q=\""+typeAnswer.dataset.typeQ+"\"]").forEach(x=>x.classList.remove("selected"));typeAnswer.classList.add("selected");return;}
