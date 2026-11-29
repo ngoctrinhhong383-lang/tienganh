@@ -685,7 +685,7 @@
       if(event.target.closest("[data-type-check]")){checkTypeDrill();return;}
       if(event.target.closest("[data-type-play]")){const t=currentTaskTypes().find(x=>x.id===rlTaskType);if(t)speak(t.audio);return;}
       if(event.target.closest("[data-type-stop]")){if("speechSynthesis" in window)window.speechSynthesis.cancel();return;}
-      const typeAnswer=event.target.closest(".rl-option[data-type-q]");if(typeAnswer&&!typeAnswer.disabled){$('[data-type-q="'+typeAnswer.dataset.typeQ+'"]').forEach(x=>x.classList.remove("selected"));typeAnswer.classList.add("selected");return;}
+      const typeAnswer=event.target.closest(".rl-option[data-type-q]");if(typeAnswer&&!typeAnswer.disabled){$("[data-type-q=\""+typeAnswer.dataset.typeQ+"\"]").forEach(x=>x.classList.remove("selected"));typeAnswer.classList.add("selected");return;}
       const lessonButton=event.target.closest("[data-lesson-id]");if(lessonButton){rlCurrentId=lessonButton.dataset.lessonId;renderLessonLibrary();return;}
       if(event.target.closest("[data-rl-check]")){checkLesson();return;}
       if(event.target.closest("[data-lesson-play]")){const l=currentLessons().find(x=>x.id===rlCurrentId);if(l)speak(l.text);return;}
