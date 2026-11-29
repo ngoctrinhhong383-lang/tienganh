@@ -615,7 +615,7 @@
     $("#rl-result").innerHTML='<div class="rl-result"><strong>Điểm: '+score+'/'+l.questions.length+'</strong><br>Đã trả lời '+answered+'/'+l.questions.length+' câu.</div>';
   }
 
-  let rlType="reading",rlCurrentId=null,rlTaskType=null,rlMockMode=false,rlMockKind="reading";
+  let rlType="reading",rlCurrentId=null,rlTaskType=null,rlTypeTestId=null,rlMockMode=false,rlMockKind="reading";
   function currentLessons(){return (window.IELTS_LESSONS||{})[rlType]||[];}
   function currentTaskTypes(){return ((window.IELTS_TASK_TYPES||{})[rlType]||[]);}
   function renderTaskTypeLibrary(){
@@ -627,13 +627,32 @@
     $("#rl-type-grid").innerHTML=types.map((t,i)=>'<button class="rl-type-card '+(rlTaskType===t.id?'active':'')+'" data-task-type="'+t.id+'"><span class="rl-type-number">'+String(i+1).padStart(2,"0")+'</span><strong>'+escapeHTML(t.name)+'</strong><small>'+escapeHTML(t.desc)+'</small><span class="rl-type-arrow">Luyện dạng này ↗</span></button>').join("");
     if(rlTaskType){const t=types.find(x=>x.id===rlTaskType);if(t)renderTypeDrill(t);}
   }
+  function currentFullTypeTests(){return (((window.IELTS_FULL_TYPE_TESTS||{})[rlType]||{})[rlTaskType]||[]);}
   function renderTypeDrill(t){
+    const fullTests=currentFullTypeTests();
+    if(fullTests.length){renderFullTypeTestLibrary(t,fullTests);return;}
     const isListen=rlType==="listening";
     const source=isListen?t.audio:t.passage;
     const media=isListen?'<p class="rl-note">Nghe bằng giọng đọc tự động của trình duyệt; có thể nghe lại.</p><div class="rl-audio-tools"><button data-type-play>▶ Nghe bài</button><button data-type-stop>■ Dừng</button></div>':'<div class="rl-passage">'+escapeHTML(source)+'</div>';
     const questions=t.items.map((q,i)=>'<div class="rl-question"><strong>'+(i+1)+'. '+escapeHTML(q.q)+'</strong>'+(q.options?'<div class="rl-options">'+q.options.map((o,j)=>'<button class="rl-option" data-type-q="'+i+'" data-type-a="'+j+'">'+String.fromCharCode(65+j)+'. '+escapeHTML(o)+'</button>').join("")+'</div>':'<input class="rl-text-answer" data-type-input="'+i+'" type="text" autocomplete="off" placeholder="Nhập câu trả lời...">')+'</div>').join("");
-    $("#rl-type-workspace").innerHTML='<button class="rl-back" data-type-back>← Quay lại danh sách dạng bài</button><div class="rl-meta"><span class="rl-pill">'+(isListen?'LISTENING':'READING')+'</span><span class="rl-pill">BÀI LUYỆN MẪU</span></div><h2>'+escapeHTML(t.name)+'</h2><p class="rl-note">'+escapeHTML(t.desc)+'</p>'+media+'<div class="rl-drill-questions">'+questions+'</div><button class="btn btn-primary" data-type-check>Kiểm tra đáp án</button><div id="rl-type-result"></div><p class="rl-note">Bài tập mẫu tự biên soạn để luyện đúng kỹ năng của dạng câu hỏi này.</p>';
+    $("#rl-type-workspace").innerHTML='<button class="rl-back" data-type-back>← Quay lại danh sách dạng bài</button><div class="rl-meta"><span class="rl-pill">'+(isListen?'LISTENING':'READING')+'</span><span class="rl-pill">BÀI MẪU</span></div><h2>'+escapeHTML(t.name)+'</h2><p class="rl-note">'+escapeHTML(t.desc)+'</p>'+media+'<div class="rl-drill-questions">'+questions+'</div><button class="btn btn-primary" data-type-check>Kiểm tra đáp án</button><div id="rl-type-result"></div><p class="rl-note">Bài tập mẫu tự biên soạn để luyện đúng kỹ năng của dạng câu hỏi này.</p>';
     $("#rl-type-workspace").hidden=false;
+  }
+  function renderFullTypeTestLibrary(type,tests){
+    const selected=tests.find(x=>x.id===rlTypeTestId)||tests[0];rlTypeTestId=selected.id;
+    const list='<div class="rl-full-test-list">'+tests.map((x,i)=>'<button class="rl-lesson-item '+(x.id===selected.id?'active':'')+'" data-full-type-test="'+escapeHTML(x.id)+'"><strong>'+String(i+1).padStart(2,"0")+'. '+escapeHTML(x.title)+'</strong><small>'+escapeHTML(x.level)+' · '+x.items.length+' câu · '+x.minutes+' phút</small></button>').join("")+'</div>';
+    const passages=selected.passages.map(p=>'<section class="rl-full-passage"><h3>'+escapeHTML(p.title)+'</h3><div class="rl-passage">'+escapeHTML(p.text).replace(/\n/g,"<br>")+'</div></section>').join("");
+    const questions=selected.items.map((q,i)=>'<div class="rl-question"><strong>'+(i+1)+'. '+escapeHTML(q.q)+'</strong><div class="rl-options">'+q.options.map((o,j)=>'<button class="rl-option" data-full-type-q="'+i+'" data-full-type-a="'+j+'">'+String.fromCharCode(65+j)+'. '+escapeHTML(o)+'</button>').join("")+'</div></div>').join("");
+    $("#rl-type-workspace").innerHTML='<button class="rl-back" data-type-back>← Quay lại danh sách dạng bài</button><div class="rl-meta"><span class="rl-pill">READING</span><span class="rl-pill">'+escapeHTML(selected.level)+'</span><span class="rl-pill">'+selected.items.length+' CÂU</span><span class="rl-pill">'+selected.minutes+' PHÚT</span></div><h2>'+escapeHTML(type.name)+'</h2><p class="rl-note">'+tests.length+' đề full-length đã xuất bản cho dạng này. Chọn đề để bắt đầu.</p>'+list+'<h2>'+escapeHTML(selected.title)+'</h2>'+passages+'<h3>Questions 1–'+selected.items.length+'</h3><p class="rl-note">Choose TRUE, FALSE or NOT GIVEN for each statement.</p><div class="rl-drill-questions">'+questions+'</div><button class="btn btn-primary" data-full-type-check>Chấm bài 40 câu</button><div id="rl-full-type-result"></div><p class="rl-note">Đề luyện tập tự biên soạn theo phong cách IELTS Academic Reading; không phải đề thi chính thức.</p>';
+    $("#rl-type-workspace").hidden=false;
+  }
+  function checkFullTypeTest(){
+    const test=currentFullTypeTests().find(x=>x.id===rlTypeTestId);if(!test)return;let score=0,answered=0;
+    test.items.forEach((q,i)=>{const chosen=$('[data-full-type-q="'+i+'"].selected');const buttons=$('[data-full-type-q="'+i+'"]');if(chosen){answered++;if(q.options[Number(chosen.dataset.fullTypeA)]===q.answer)score++;}
+      buttons.forEach(b=>{b.disabled=true;if(q.options[Number(b.dataset.fullTypeA)]===q.answer)b.classList.add("correct");if(b.classList.contains("selected")&&q.options[Number(b.dataset.fullTypeA)]!==q.answer)b.classList.add("wrong");});
+    });
+    const unanswered=test.items.length-answered;
+    $("#rl-full-type-result").innerHTML='<div class="rl-result"><strong>Kết quả: '+score+'/'+test.items.length+' câu đúng</strong><br>Đã trả lời '+answered+'/'+test.items.length+' câu · Bỏ trống '+unanswered+' câu.<br><br>'+test.items.map((q,i)=>(i+1)+'. '+escapeHTML(q.answer)+' — '+escapeHTML(q.explanation||'')).join('<br>')+'</div>';
   }
   function checkTypeDrill(){
     const t=currentTaskTypes().find(x=>x.id===rlTaskType);if(!t)return;let score=0;
@@ -679,10 +698,13 @@
         }
         return;
       }
-      const tab=event.target.closest("[data-lesson-type]");if(tab){if(tab.dataset.lessonType==="mock"){rlMockMode=true;rlMockKind=rlType;}else{rlMockMode=false;rlType=tab.dataset.lessonType;}rlCurrentId=null;rlTaskType=null;$$("[data-lesson-type]").forEach(x=>x.classList.toggle("active",x===tab));renderTaskTypeLibrary();return;}
-      const typeCard=event.target.closest("[data-task-type]");if(typeCard){rlTaskType=typeCard.dataset.taskType;renderTaskTypeLibrary();$("#rl-type-workspace").scrollIntoView({behavior:"smooth",block:"start"});return;}
+      const tab=event.target.closest("[data-lesson-type]");if(tab){if(tab.dataset.lessonType==="mock"){rlMockMode=true;rlMockKind=rlType;}else{rlMockMode=false;rlType=tab.dataset.lessonType;}rlCurrentId=null;rlTaskType=null;rlTypeTestId=null;$$("[data-lesson-type]").forEach(x=>x.classList.toggle("active",x===tab));renderTaskTypeLibrary();return;}
+      const typeCard=event.target.closest("[data-task-type]");if(typeCard){rlTaskType=typeCard.dataset.taskType;rlTypeTestId=null;renderTaskTypeLibrary();$("#rl-type-workspace").scrollIntoView({behavior:"smooth",block:"start"});return;}
       if(event.target.closest("[data-type-back]")){rlTaskType=null;$("#rl-type-workspace").hidden=true;renderTaskTypeLibrary();return;}
       if(event.target.closest("[data-type-check]")){checkTypeDrill();return;}
+      const fullTypeTest=event.target.closest("[data-full-type-test]");if(fullTypeTest){rlTypeTestId=fullTypeTest.dataset.fullTypeTest;const t=currentTaskTypes().find(x=>x.id===rlTaskType);if(t)renderTypeDrill(t);return;}
+      if(event.target.closest("[data-full-type-check]")){checkFullTypeTest();return;}
+      const fullTypeAnswer=event.target.closest(".rl-option[data-full-type-q]");if(fullTypeAnswer&&!fullTypeAnswer.disabled){$("[data-full-type-q=\""+fullTypeAnswer.dataset.fullTypeQ+"\"]").forEach(x=>x.classList.remove("selected"));fullTypeAnswer.classList.add("selected");return;}
       if(event.target.closest("[data-type-play]")){const t=currentTaskTypes().find(x=>x.id===rlTaskType);if(t)speak(t.audio);return;}
       if(event.target.closest("[data-type-stop]")){if("speechSynthesis" in window)window.speechSynthesis.cancel();return;}
       const typeAnswer=event.target.closest(".rl-option[data-type-q]");if(typeAnswer&&!typeAnswer.disabled){$$("[data-type-q=\""+typeAnswer.dataset.typeQ+"\"]").forEach(x=>x.classList.remove("selected"));typeAnswer.classList.add("selected");return;}
